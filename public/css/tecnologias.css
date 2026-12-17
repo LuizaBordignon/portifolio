@@ -12,6 +12,6 @@
 .grupo dd a { text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .grupo dd a:hover { color: var(--coral); }
 
-.grupo dl > .aceso { background: var(--petroleo); border-color: var(--ciano); }
+.grupo dl > .aceso { background: var(--azul); border-color: var(--azul-claro); }
 .grupo .aceso dt::before { background: var(--coral); box-shadow: 0 0 0 5px #ff625040; }
 .grupo .aceso dd { color: var(--texto); }

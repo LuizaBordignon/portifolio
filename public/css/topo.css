@@ -1,8 +1,8 @@
 .topo {
   position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden;
   background:
-    radial-gradient(90% 70% at 85% 100%, #0d4148, transparent 70%),
-    radial-gradient(70% 60% at 10% 0, #3a1c20, transparent 70%),
+    radial-gradient(90% 70% at 85% 100%, #11338f, transparent 70%),
+    radial-gradient(70% 60% at 10% 0, #10308a, transparent 70%),
     var(--fundo);
 }
 .topo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -10,7 +10,7 @@
 .topo nav {
   position: absolute; z-index: 3; top: 0; left: 0; right: 0;
   display: flex; justify-content: center; padding: 14px 12px 30px;
-  background: linear-gradient(#04161af2 60%, #04161a00);
+  background: linear-gradient(#040a1ff2 60%, #040a1f00);
 }
 .topo nav a {
   display: flex; align-items: center; min-height: 44px; padding: 0 14px;
@@ -42,10 +42,10 @@ h1.em-pontos span { color: transparent; }
 }
 .atalhos a {
   display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px;
-  border: 1.5px solid var(--ciano); border-radius: 10px; background: #04161af2;
+  border: 1.5px solid var(--azul-claro); border-radius: 10px; background: #040a1ff2;
   text-decoration: none; font-weight: 600; font-size: 16px; transition: background .2s, color .2s;
 }
-.atalhos a:hover { background: var(--ciano); color: var(--fundo); }
+.atalhos a:hover { background: var(--azul-claro); color: var(--fundo); }
 
 /* sobre */
 .sobre { background: var(--fundo-cartao); }

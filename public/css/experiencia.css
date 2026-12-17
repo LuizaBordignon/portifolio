@@ -1,28 +1,29 @@
-.experiencia { background: var(--petroleo); }
+.experiencia { background: var(--azul); }
 .experiencia h2 { margin-bottom: clamp(32px, 5vw, 60px); }
 
 .linha-do-tempo { display: grid; gap: clamp(44px, 6vw, 72px); margin-left: 7px; border-left: 2px solid var(--borda-forte); }
 .linha-do-tempo article { position: relative; display: grid; gap: 10px; padding-left: clamp(24px, 4vw, 52px); scroll-margin-top: 30px; }
-.linha-do-tempo article::before { content: ""; position: absolute; left: -9px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 6px var(--petroleo); }
+.linha-do-tempo article::before { content: ""; position: absolute; left: -9px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 6px var(--azul); }
 .linha-do-tempo h3 { font-size: clamp(21px, 2.4vw, 30px); }
 .linha-do-tempo article > .tecnologias { max-width: none; }
-.quando { color: #c3dfe0; }
+.quando { color: #cddcff; }
 
 .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr)); gap: 14px; margin: 14px 0 8px; }
-.areas li { padding: 18px; border: 1px solid var(--borda-forte); border-radius: 16px; background: #093339; }
+.areas li { padding: 18px; border: 1px solid var(--borda-forte); border-radius: 16px; background: #0b256d; }
 .areas h4 { margin-bottom: 8px; font-size: 17px; }
-.areas p { font-size: 16px; color: #c3dfe0; }
+.areas p { font-size: 16px; color: #cddcff; }
 
 .numero { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin: 18px 0 12px; }
 .numero b { font: 800 clamp(54px, 9.4vw, 124px)/1 var(--titulo); letter-spacing: -.03em; }
 .numero p { flex: 1 1 260px; max-width: 34ch; font-size: 19px; }
 
 .ferramentas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.ferramentas .cartao { background: #093339; border-color: var(--borda-forte); }
+.ferramentas .cartao { background: #0b256d; border-color: var(--borda-forte); }
 .ferramentas .botoes { margin-top: auto; padding: 6px 6px 0; }
-.telas { display: flex; justify-content: center; align-items: center; gap: 14px; height: 386px; padding: 16px; border-radius: 10px; background: #072329; overflow: hidden; }
+.telas { display: flex; justify-content: center; align-items: center; gap: 14px; height: 386px; padding: 16px; border-radius: 10px; background: #0a1a45; overflow: hidden; }
 .telas img { flex: 0 1 auto; width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 9px; }
 .telas .extra { width: 38%; }
+.ferramentas .nota { margin-bottom: -6px; font-size: 14px; color: var(--texto-suave); }
 
 @media (max-width: 1100px) { .telas .extra { display: none; } }
 @media (max-width: 760px) { .ferramentas { grid-template-columns: minmax(0, 1fr); } }

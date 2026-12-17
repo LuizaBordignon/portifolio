@@ -33,7 +33,7 @@
 {{- range .Projetos}}
     <li class="cartao{{if eq .Tema $.Tema}} aceso{{end}}" id="{{.ID}}">
       <div class="midia">
-        {{if .Imagem}}<img src="/img/{{.Imagem}}" alt="{{.Alt}}" width="1200" height="750">
+        {{if .Imagem}}<img src="/img/{{.Imagem}}" alt="{{.Alt}}" width="1600" height="1000">
         {{- else if eq .ID "cidadeativa"}}{{template "ocorrencia" ocorrenciaInicial}}
         {{- else if eq .ID "kubernetes"}}{{template "cluster" clusterInicial}}
         {{- else if eq .ID "biblioteca"}}{{template "desenho-biblioteca"}}
@@ -66,6 +66,6 @@
 <div class="figura palco"><div class="celular" role="img" aria-label="Ilustração de um celular com stories e uma foto de capelo de formatura">
   <b>edugram</b>
   <div class="stories"><i></i><i></i><i></i><i></i></div>
-  <svg viewBox="0 0 240 230"><path fill="#ff6250" d="M0 0h240v230H0z"/><circle cx="178" cy="62" r="34" fill="#f3c64e"/><path fill="#d9412f" d="M0 178q70-40 130-12t110-14v78H0z"/><path fill="#072329" d="M70 112v42q50 30 100 0v-42z"/><path fill="#04161a" d="M120 112v57q28 0 50-15v-42z"/><path fill="#0d4148" d="M120 62 28 102l92 40 92-40z"/><path fill="#155a63" d="M120 62 28 102l92 6z"/><path d="m120 102 72 14v44" fill="none" stroke="#f3c64e" stroke-width="4"/><path fill="#f3c64e" d="m186 158-6 28h24l-6-28z"/></svg>
+  <svg viewBox="0 0 240 230"><path fill="#ff6250" d="M0 0h240v230H0z"/><circle cx="178" cy="62" r="34" fill="#f3c64e"/><path fill="#d9412f" d="M0 178q70-40 130-12t110-14v78H0z"/><path fill="#0a1a45" d="M70 112v42q50 30 100 0v-42z"/><path fill="#040a1f" d="M120 112v57q28 0 50-15v-42z"/><path fill="#11338f" d="M120 62 28 102l92 40 92-40z"/><path fill="#2f62cf" d="M120 62 28 102l92 6z"/><path d="m120 102 72 14v44" fill="none" stroke="#f3c64e" stroke-width="4"/><path fill="#f3c64e" d="m186 158-6 28h24l-6-28z"/></svg>
 </div></div>
 {{end}}

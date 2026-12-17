@@ -9,7 +9,7 @@ const CORAL = '#ff6250';
 
 // grupos: comentário, texto, palavra reservada, número, chamada de função, resto
 const PARTES = /(\/\/.*$|^\s*#.*$)|('[^']*'|"[^"]*"|`[^`]*`?)|\b(const|let|return|if|async|await|throw|new|export|class|constructor|function|public|private|var|null|this|use|implements|int|string|void|true|false)\b|\b(\d+)\b|([A-Za-z_$]\w*(?=\())|(\w+|\s+|[^\w\s])/g;
-const CORES = ['#7fa3a6', '#f3c64e', CORAL, '#f3c64e', '#6fe0e0', '#d5e8e8'];
+const CORES = ['#8ba5dc', '#f3c64e', CORAL, '#f3c64e', '#6db9ff', '#d6e2ff'];
 
 async function le(nome) {
   try {

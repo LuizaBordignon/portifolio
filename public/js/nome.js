@@ -93,7 +93,7 @@ export async function iniciaNome(topo, semMovimento) {
     fundo.desenha(ctx, cursor.x === FORA ? null : cursor);
     movePontos();
     for (const coral of [false, true]) {
-      ctx.fillStyle = coral ? CORAL : '#f4ffff';
+      ctx.fillStyle = coral ? CORAL : '#f5f9ff';
       ctx.beginPath();
       for (const p of pontos) {
         if (p.coral !== coral) continue;

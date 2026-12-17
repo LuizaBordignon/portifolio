@@ -1,12 +1,12 @@
 // Carrossel que dá a volta sem fim e gira sozinho. A rolagem é a do próprio
 // navegador, então arrastar com o dedo funciona sem código extra.
-const INTERVALO = 3.5; // segundos em cada projeto
+const INTERVALO = 2.5; // segundos em cada projeto
+const INICIO = 0.6; // espera antes do primeiro giro
 
 export function iniciaCarrossel(semMovimento) {
   const trilho = document.querySelector('#trilho');
   const pontos = document.querySelector('.pontos');
   const botaoGirar = document.querySelector('#girar');
-  const temMouse = matchMedia('(hover: hover)');
 
   let cartoes = []; // na ordem em que o servidor mandou
   let girando = !semMovimento;
@@ -51,13 +51,12 @@ export function iniciaCarrossel(semMovimento) {
     botaoGirar.classList.toggle('parado', !girando);
   }
 
-  const clique = direcao => () => { espera(12); anda(direcao); };
+  const clique = direcao => () => { espera(5); anda(direcao); };
   document.querySelector('#anterior').addEventListener('click', clique(-1));
   document.querySelector('#proximo').addEventListener('click', clique(1));
   botaoGirar.addEventListener('click', () => {
     girando = !girando;
     parado = 0;
-    if (girando) espera(1);
     rotula();
   });
   trilho.addEventListener('keydown', e => {
@@ -72,27 +71,33 @@ export function iniciaCarrossel(semMovimento) {
   // o HTMX trocou os projetos ao escolher um tema
   trilho.addEventListener('htmx:afterSwap', e => {
     if (e.target !== trilho) return; // uma simulação dentro de um cartão também avisa
-    espera(12);
+    espera(5);
     carrega();
   });
 
   // espera quem está lendo, clicando ou arrastando
-  for (const evento of ['pointerdown', 'touchmove', 'wheel']) {
-    trilho.addEventListener(evento, () => espera(8), { passive: true });
+  for (const evento of ['pointerdown', 'touchmove']) {
+    trilho.addEventListener(evento, () => espera(6), { passive: true });
   }
+  // só conta o mouse que se mexeu: parado em cima depois de rolar a página, não segura
+  let mouse = '';
+  trilho.addEventListener('pointermove', e => {
+    const onde = `${e.screenX},${e.screenY}`;
+    if (mouse && mouse !== onde) espera(3);
+    mouse = onde;
+  }, { passive: true });
   document.addEventListener('click', e => {
     const id = e.target.closest?.('a[href^="#"]')?.hash.slice(1);
     if (id && cartoes.some(c => c.id === id)) espera(15);
   });
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !naTela) espera(INTERVALO);
+    if (e.isIntersecting && !naTela) espera(INICIO);
     naTela = e.isIntersecting;
-  }, { threshold: 0.4 }).observe(trilho);
+  }, { threshold: 0.3 }).observe(trilho);
 
   setInterval(() => {
     if (!girando || !naTela || document.hidden || performance.now() < parado) return;
-    const lendo = (temMouse.matches && trilho.matches(':hover')) || trilho.querySelector(':focus-visible');
-    if (lendo) return espera(1.5);
+    if (trilho.querySelector(':focus-visible')) return espera(1.5);
     espera(INTERVALO);
     anda(1);
   }, 250);

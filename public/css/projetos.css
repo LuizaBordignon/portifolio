@@ -58,6 +58,11 @@
 .stories i:nth-child(even) { background: linear-gradient(160deg, #f3c64e 50%, #ff6250 50%); }
 
 @media (max-width: 560px) {
+  #projetos .chips { display: grid; grid-template-columns: 1.15fr 1fr; }
+  #projetos .chip { gap: 7px; padding-inline: 9px; font-size: 14px; }
+  /* os cartões deslizam até a borda da tela */
+  #trilho { gap: 12px; margin-inline: calc(-1 * max(5vw, 18px)); padding-inline: max(5vw, 18px); scroll-padding-inline: max(5vw, 18px); }
+  .controles { justify-content: center; }
   .figura { padding-inline: 12px; }
   .figura .botoes { gap: 6px; }
   .figura button { padding: 8px 10px; font-size: 15px; }

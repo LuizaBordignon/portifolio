@@ -1,12 +1,20 @@
+// Copia o e-mail. A classe "copiado" faz o computador do contato mostrar um coração.
 export function iniciaCopiar(botao, texto) {
-  const original = botao.textContent;
+  const rotulo = botao.querySelector('span');
+  const original = rotulo.textContent;
+  let espera = 0;
   botao.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(texto);
-      botao.textContent = 'E-mail copiado';
+      rotulo.textContent = 'E-mail copiado';
+      botao.classList.add('copiado');
     } catch {
-      botao.textContent = 'Selecione o e-mail acima';
+      rotulo.textContent = 'Selecione o e-mail acima';
     }
-    setTimeout(() => { botao.textContent = original; }, 2200);
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      rotulo.textContent = original;
+      botao.classList.remove('copiado');
+    }, 2200);
   });
 }

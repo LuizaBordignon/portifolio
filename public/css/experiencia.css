@@ -27,3 +27,14 @@
 
 @media (max-width: 1100px) { .telas .extra { display: none; } }
 @media (max-width: 760px) { .ferramentas { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .linha-do-tempo article { padding-left: 20px; }
+  /* as áreas viram uma lista só, em vez de oito cartões empilhados */
+  .areas { gap: 0; padding: 2px 16px; border: 1px solid var(--borda-forte); border-radius: 16px; background: #0b256d; }
+  .areas li { padding: 13px 0; border: 0; border-radius: 0; background: none; }
+  .areas li + li { border-top: 1px solid #2a4da6; }
+  .areas h4 { margin-bottom: 4px; font-size: 16px; }
+  .areas p { font-size: 15px; line-height: 1.45; }
+  .numero p { font-size: 17px; }
+  .telas { height: 310px; padding: 12px; }
+}

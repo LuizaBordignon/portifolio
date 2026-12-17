@@ -74,7 +74,8 @@ export async function criaFundo(semMovimento) {
     ctx.save();
     ctx.globalCompositeOperation = 'destination-out';
     ctx.translate(largura / 2, altura / 2);
-    ctx.scale(Math.max(largura * 0.56, 260), altura * 0.3);
+    // na tela estreita o nome vai de ponta a ponta, então apaga a largura toda
+    ctx.scale(largura < 560 ? largura * 1.1 : Math.max(largura * 0.56, 260), altura * (largura < 560 ? 0.42 : 0.3));
     const v = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
     v.addColorStop(0, '#000000e6');
     v.addColorStop(0.6, '#000000b8');

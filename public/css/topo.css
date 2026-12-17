@@ -61,6 +61,11 @@ h1.em-pontos span { color: transparent; }
   .sobre .miolo { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
+  /* "Luiza" cresce até ficar da mesma largura de "Bordignon" */
+  h1 { font-size: 13.4vw; }
+  h1 .linha-nome { gap: .06em; }
+  h1 .linha-nome span:first-child { font-size: 1.96em; line-height: .92; }
+  h1 .dev { margin-top: .16em; }
   .menu a { padding: 0 7px; font-size: 14px; }
   .menu a:not(.destaque)::before, .menu a:not(.destaque)::after { display: none; }
   .menu .destaque { margin-left: 4px; padding: 0 12px; }

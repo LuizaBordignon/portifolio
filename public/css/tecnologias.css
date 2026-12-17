@@ -14,3 +14,12 @@
 .grupo dl > .aceso { background: var(--azul); border-color: var(--azul-claro); }
 .grupo .aceso dt::before { background: var(--coral); box-shadow: 0 0 0 5px #ff625040; }
 .grupo .aceso dd { color: var(--texto); }
+
+@media (max-width: 560px) {
+  .grupo { margin-top: 30px; }
+  .grupo h3 { margin-bottom: 12px; }
+  .grupo dl { gap: 8px; }
+  .grupo dl > div { padding: 13px 15px 14px; border-radius: 13px; }
+  .grupo dt { margin-bottom: 5px; font-size: 16px; }
+  .grupo dd { font-size: 15px; line-height: 1.45; }
+}

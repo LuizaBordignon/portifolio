@@ -14,7 +14,7 @@ export async function iniciaNome(topo, semMovimento) {
   const cursor = { x: FORA, y: FORA };
 
   let largura = 0, altura = 0, densidade = 1;
-  let pontos = [], raio = 2;
+  let pontos = [], raio = 2, letra = 80;
   let rodando = false, quadro = 0;
   const falha = { proxima: performance.now() + 2600, fim: 0, troca: 0, faixas: [] };
 
@@ -29,7 +29,7 @@ export async function iniciaNome(topo, semMovimento) {
     const area = topo.getBoundingClientRect();
     largura = area.width;
     altura = area.height;
-    densidade = Math.min(devicePixelRatio || 1, 2);
+    densidade = Math.min(devicePixelRatio || 1, largura < 560 ? 3 : 2); // no celular os pontos são miúdos
     tela.width = largura * densidade;
     tela.height = altura * densidade;
     fundo.monta(largura, altura, densidade);
@@ -39,27 +39,28 @@ export async function iniciaNome(topo, semMovimento) {
   // Escreve o h1 em um canvas escondido e guarda um ponto para cada pedaço pintado.
   function montaPontos(area) {
     const rascunho = document.createElement('canvas');
-    rascunho.width = largura;
-    rascunho.height = altura;
+    rascunho.width = largura * 2; // o dobro do tamanho, para a borda das letras sair certa
+    rascunho.height = altura * 2;
     const r = rascunho.getContext('2d', { willReadFrequently: true });
-    const estilo = getComputedStyle(titulo);
-    const corpo = parseFloat(estilo.fontSize);
-    r.font = `800 ${corpo}px ${estilo.fontFamily}`;
+    r.scale(2, 2);
+    letra = parseFloat(getComputedStyle(titulo).fontSize);
     for (const palavra of titulo.querySelectorAll('span')) {
       const caixa = palavra.getBoundingClientRect();
+      const estilo = getComputedStyle(palavra);
+      r.font = `800 ${estilo.fontSize} ${estilo.fontFamily}`;
       const { fontBoundingBoxAscent: sobe, fontBoundingBoxDescent: desce } = r.measureText(palavra.textContent);
       r.fillStyle = palavra.className ? '#f00' : '#fff';
       r.fillText(palavra.textContent, caixa.left - area.left, caixa.top - area.top + (caixa.height - sobe - desce) / 2 + sobe);
     }
 
     const pixels = r.getImageData(0, 0, rascunho.width, rascunho.height).data;
-    const espaco = Math.max(2.5, corpo / 29);
+    const espaco = Math.max(1.9, letra / 29);
     const antigos = pontos;
-    raio = espaco * 0.43;
+    raio = espaco * (largura < 560 ? 0.5 : 0.43); // pontos miúdos precisam encostar para o nome não ficar cinza
     pontos = [];
     for (let y = 0; y < altura; y += espaco) {
       for (let x = 0; x < largura; x += espaco) {
-        const i = ((y | 0) * rascunho.width + (x | 0)) * 4;
+        const i = ((y * 2 | 0) * rascunho.width + (x * 2 | 0)) * 4;
         if (pixels[i + 3] <= 120) continue;
         const de = antigos[pontos.length];
         pontos.push({
@@ -106,7 +107,7 @@ export async function iniciaNome(topo, semMovimento) {
       const topoNome = pontos[0].alvoY, alturaNome = pontos[pontos.length - 1].alvoY - topoNome;
       falha.faixas = Array.from({ length: 4 }, () => {
         const de = topoNome + Math.random() * alturaNome;
-        return { de, ate: de + alturaNome * (0.05 + Math.random() * 0.12), dx: (Math.random() - 0.5) * largura * 0.05 };
+        return { de, ate: de + alturaNome * (0.05 + Math.random() * 0.12), dx: (Math.random() - 0.5) * Math.min(largura * 0.05, letra * 0.6) * (largura < 560 ? 0.6 : 1) };
       });
       falha.troca = agora + 90;
     }
@@ -122,7 +123,7 @@ export async function iniciaNome(topo, semMovimento) {
       // as cores se separam: uma cópia para cada lado, atrás do nome
       for (const [cor, lado] of [[AZUL, -1], [CORAL, 1]]) {
         ctx.fillStyle = cor;
-        for (const p of pontos) ctx.fillRect(p.x - raio + lado * (4 + Math.abs(desvio(p.y)) * 0.4), p.y - raio, raio * 2, raio * 2);
+        for (const p of pontos) ctx.fillRect(p.x - raio + lado * (Math.min(4, letra * 0.04) + Math.abs(desvio(p.y)) * 0.4), p.y - raio, raio * 2, raio * 2);
       }
     }
     for (const coral of [false, true]) {

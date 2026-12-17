@@ -1,11 +1,65 @@
-.contato { background: #1f5cf0; color: #fff; }
+.contato { background: #1f5cf0; color: #fff; overflow: hidden; }
 .contato :focus-visible { outline-color: #fff; }
-.contato .miolo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
-.contato h2 i { color: #fff; opacity: .55; }
-.contato .email { display: block; margin-top: 16px; font: 700 clamp(16px, 2.3vw, 27px)/1.2 var(--titulo); overflow-wrap: anywhere; text-underline-offset: .16em; text-decoration-thickness: 2px; }
-.contato button, .contato .botao { background: #fff; color: var(--fundo); border-color: #fff; }
-.contato button:hover, .contato .botao:hover { background: var(--fundo); color: #fff; border-color: var(--fundo); }
+.contato .miolo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 clamp(18px, 5vw, 72px); }
+.contato h2 i, .contato h2 i + i { color: #fff; opacity: .55; }
+.contato .email { grid-column: 1; margin-top: 18px; font: 700 clamp(16px, 2.6vw, 32px)/1.2 var(--titulo); overflow-wrap: anywhere; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+.contato .email:hover { text-decoration-color: var(--coral); }
+.contato .botoes { grid-column: 1; margin-top: 30px; }
+.contato button, .contato .botao { gap: 9px; background: #fff; color: var(--fundo); border-color: #fff; }
+.contato button:hover, .contato .botao:hover { border-color: #fff; background: #fff; color: var(--fundo); }
+@media (hover: hover) { /* no celular o hover ficaria preso depois do toque */
+  .contato button:hover, .contato .botao:hover { background: var(--fundo); color: #fff; border-color: var(--fundo); }
+}
+.contato .botoes svg, .subir svg { flex: none; width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-footer { padding: 26px max(5vw, 18px); color: var(--texto-suave); font-size: 15px; }
-footer .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
-footer a { display: inline-block; padding: 10px 0; }
+.computador { grid-column: 2; grid-row: 1 / 4; width: clamp(150px, 19vw, 250px); }
+.computador .coracao, .contato:has(.copiado) .rosto { visibility: hidden; }
+.contato:has(.copiado) .coracao { visibility: visible; }
+.computador .olhos { transform-origin: 9px 4px; }
+
+footer { padding: 46px max(5vw, 18px) 0; overflow: hidden; color: var(--texto-suave); font-size: 16px; }
+footer .colunas { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: start; gap: 24px clamp(28px, 5vw, 72px); }
+footer p b { display: block; margin-bottom: 8px; color: var(--texto); font: 700 18px/1.25 var(--titulo); }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin-top: -9px; }
+footer a { display: inline-block; padding: 9px 0; color: var(--texto); text-decoration: none; transition: color .2s; }
+footer a:hover { color: var(--coral); }
+.feito a { padding-top: 2px; text-decoration: underline 2px var(--coral); text-underline-offset: 4px; }
+.subir { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 1.5px solid var(--borda-forte); border-radius: 50%; transition: background .2s, color .2s, transform .2s; }
+.subir:hover { background: var(--coral); border-color: var(--coral); color: var(--sobre-coral); transform: translateY(-4px); }
+
+/* o nome do topo de novo, em pontos, com um brilho coral que passa por ele */
+.assinatura { container-type: inline-size; margin-top: 40px; }
+.assinatura span {
+  display: block; margin-bottom: -.2em; font: 800 9.6cqw/1.2 var(--titulo); text-align: center; white-space: nowrap; color: transparent;
+  background: linear-gradient(100deg, #2b5fd9 42%, var(--coral) 50%, #2b5fd9 58%) 100% 0 / 300% 100%; background-clip: text; -webkit-background-clip: text;
+  --ponto: max(2.4px, .048em);
+  mask: radial-gradient(circle, #000 42%, transparent 50%) 0 0 / var(--ponto) var(--ponto);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .computador { animation: flutua 4s ease-in-out infinite; }
+  .computador .olhos { animation: pisca 4.6s infinite; }
+  .assinatura span { animation: brilho 7s linear infinite; }
+}
+@keyframes flutua { 50% { transform: translateY(-9px); } }
+@keyframes pisca { 0%, 94%, 100% { transform: none; } 96%, 98% { transform: scaleY(.2); } }
+@keyframes brilho { 60%, 100% { background-position: 0 0; } }
+
+@media (max-width: 900px) {
+  footer .colunas { grid-template-columns: minmax(0, 1fr) auto; }
+  footer nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; margin: 0; }
+  .subir { grid-column: 2; grid-row: 1; }
+  .feito { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .contato .email, .contato .botoes { grid-column: 1 / -1; }
+  .contato .email { font-size: clamp(12px, 4.15vw, 22px); }
+  .contato .botoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
+  .contato button, .contato .botao { justify-content: center; }
+  .contato button { grid-column: 1 / -1; }
+  .contato h2 { white-space: nowrap; }
+  .computador { grid-row: 1; width: 21vw; }
+  footer { padding-top: 36px; }
+  .assinatura { margin-top: 26px; }
+  .assinatura span { --ponto: 2px; mask-image: radial-gradient(circle, #000 55%, transparent 65%); background-image: linear-gradient(100deg, #3f7bff 42%, var(--coral) 50%, #3f7bff 58%); }
+}

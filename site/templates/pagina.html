@@ -19,15 +19,15 @@
   <link rel="icon" type="image/svg+xml" href="/icone.svg">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/topo.css">
-  <link rel="stylesheet" href="/css/destaques.css">
-  <link rel="stylesheet" href="/css/projetos.css">
-  <link rel="stylesheet" href="/css/experiencia.css">
-  <link rel="stylesheet" href="/css/tecnologias.css">
-  <link rel="stylesheet" href="/css/contato.css">
-  <script defer src="/js/vendor/htmx.min.js"></script>
-  <script type="module" src="/js/principal.js"></script>
+  <link rel="stylesheet" href="{{.Versao}}/css/base.css">
+  <link rel="stylesheet" href="{{.Versao}}/css/topo.css">
+  <link rel="stylesheet" href="{{.Versao}}/css/destaques.css">
+  <link rel="stylesheet" href="{{.Versao}}/css/projetos.css">
+  <link rel="stylesheet" href="{{.Versao}}/css/experiencia.css">
+  <link rel="stylesheet" href="{{.Versao}}/css/tecnologias.css">
+  <link rel="stylesheet" href="{{.Versao}}/css/contato.css">
+  <script defer src="{{.Versao}}/js/vendor/htmx.min.js"></script>
+  <script type="module" src="{{.Versao}}/js/principal.js"></script>
 </head>
 <body>
 {{template "topo" .Vitrine}}

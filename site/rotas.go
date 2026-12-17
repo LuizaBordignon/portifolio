@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"embed"
 	"html/template"
+	"io/fs"
 	"log"
 	"net/http"
 	"net/url"
@@ -23,6 +24,7 @@ var paginas = template.Must(template.New("").Funcs(template.FuncMap{
 
 type Pagina struct {
 	Endereco string
+	Versao   string // começo do endereço do CSS e do JavaScript
 	Vitrine  Vitrine
 	Areas    []Area
 	Stack    Stack
@@ -55,19 +57,25 @@ func (s Stack) Acesa(t Tecnologia) bool {
 	return slices.ContainsFunc(t.Onde, func(id string) bool { return s.aceso[id] })
 }
 
-// Rotas devolve o site pronto para servir. Passe em estaticos quem entrega a
-// pasta public; na Vercel isso é da CDN, então pode ser nil.
-func Rotas(estaticos http.Handler) http.Handler {
+// Rotas devolve o site pronto para servir. Passe a pasta public; na Vercel quem
+// entrega esses arquivos é a CDN, então pode ser nil.
+func Rotas(publica fs.FS) http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /{$}", inicio)
+	prefixo := ""
+	if publica != nil {
+		v, err := versao(publica)
+		if err != nil {
+			log.Fatalf("pasta public: %v", err)
+		}
+		prefixo = "/v/" + v
+		mux.Handle("GET /", serveEstaticos(publica, v))
+	}
+	mux.HandleFunc("GET /{$}", inicio(prefixo))
 	mux.HandleFunc("GET /projetos", listaProjetos)
 	mux.HandleFunc("GET /tecnologias", listaTecnologias)
 	mux.HandleFunc("POST /simulacoes/ocorrencia", simulaOcorrencia)
 	mux.HandleFunc("POST /simulacoes/pods/derrubar", simulaPods(Cluster.derrubar))
 	mux.HandleFunc("POST /simulacoes/pods/voltar", simulaPods(Cluster.voltar))
-	if estaticos != nil {
-		mux.Handle("GET /", estaticos)
-	}
 	return comSeguranca(mux)
 }
 
@@ -82,18 +90,21 @@ func comSeguranca(h http.Handler) http.Handler {
 	})
 }
 
-func inicio(w http.ResponseWriter, r *http.Request) {
-	q := r.URL.Query()
-	marcados, veio := q["onde"]
-	if !veio {
-		marcados = []string{"devconnection"}
+func inicio(prefixo string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		marcados, veio := q["onde"]
+		if !veio {
+			marcados = []string{"devconnection"}
+		}
+		mostra(w, "pagina", Pagina{
+			Endereco: "https://" + r.Host,
+			Versao:   prefixo,
+			Vitrine:  novaVitrine(q.Get("tema")),
+			Areas:    areas,
+			Stack:    novaStack(marcados),
+		})
 	}
-	mostra(w, "pagina", Pagina{
-		Endereco: "https://" + r.Host,
-		Vitrine:  novaVitrine(q.Get("tema")),
-		Areas:    areas,
-		Stack:    novaStack(marcados),
-	})
 }
 
 func listaProjetos(w http.ResponseWriter, r *http.Request) {

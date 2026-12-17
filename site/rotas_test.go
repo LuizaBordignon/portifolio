@@ -9,6 +9,7 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+	"testing/fstest"
 )
 
 func pede(t *testing.T, metodo, caminho string, campos url.Values, htmx bool) (int, string, http.Header) {
@@ -135,5 +136,44 @@ func TestLinkExternoAbreEmOutraAba(t *testing.T) {
 		if externo != strings.Contains(a, `target="_blank"`) {
 			t.Errorf("aba errada: %s", a)
 		}
+	}
+}
+
+// O CSS e o JavaScript precisam mudar de endereço quando mudam de conteúdo,
+// senão a Cloudflare e o navegador seguem com a versão antiga.
+func TestVersaoDosEstaticos(t *testing.T) {
+	publica := os.DirFS("../public")
+	v, err := versao(publica)
+	if err != nil {
+		t.Fatal(err)
+	}
+	site := Rotas(publica)
+	busca := func(caminho string) *httptest.ResponseRecorder {
+		w := httptest.NewRecorder()
+		site.ServeHTTP(w, httptest.NewRequest("GET", caminho, nil))
+		return w
+	}
+	corpo := busca("/").Body.String()
+	links := regexp.MustCompile(`(?:src|href)="(/[^"]*\.(?:css|js))"`).FindAllStringSubmatch(corpo, -1)
+	if len(links) == 0 {
+		t.Fatal("nenhum CSS ou JavaScript na página")
+	}
+	for _, m := range links {
+		if !strings.HasPrefix(m[1], "/v/"+v+"/") {
+			t.Errorf("endereço sem versão: %s", m[1])
+		}
+		if w := busca(m[1]); w.Code != 200 {
+			t.Errorf("%s: status %d", m[1], w.Code)
+		}
+	}
+	if regra := busca("/v/outra/css/base.css").Header().Get("Cache-Control"); regra != "no-store" {
+		t.Errorf("versão desconhecida pode ficar guardada: %q", regra)
+	}
+
+	outro := fstest.MapFS{"css/a.css": {Data: []byte("a{}")}, "js/a.js": {Data: []byte("1")}}
+	antes, _ := versao(outro)
+	outro["css/a.css"].Data = []byte("b{}")
+	if depois, _ := versao(outro); antes == depois {
+		t.Error("o conteúdo mudou e a versão não")
 	}
 }

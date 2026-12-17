@@ -1,6 +1,5 @@
 .guia { color: var(--texto-suave); }
 .stack h2 + .guia { margin-top: 16px; }
-.stack .miolo > .guia:last-child { margin-top: 34px; }
 
 .grupo { margin-top: 38px; }
 .grupo h3 { margin-bottom: 16px; font-size: 21px; }

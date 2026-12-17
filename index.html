@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luiza Bordignon dev</title>
+<meta name="claude:search" content="Portfólio de Luiza Bordignon, dev full stack. O nome é formado por partículas que fogem do cursor, sobre um fundo de código real que rola e acende perto do mouse, com atalhos para quatro temas. Mostra oito projetos do GitHub em carrossel, com telas e duas simulações para clicar, a experiência profissional, a formação e o que foi feito com cada tecnologia e contato. Visual escuro petróleo com coral. Site pessoal, currículo online, portfolio.">
+<meta name="description" content="Portfólio de Luiza Bordignon, dev full stack em Criciúma, SC.">
+<meta name="theme-color" content="#04161a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Luiza Bordignon, dev full stack">
+<meta property="og:description" content="Projetos, experiência e tecnologias com que já trabalhei.">
+<meta property="og:image" content="https://raw.githubusercontent.com/LuizaBordignon/portfolio/main/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icone.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#04161a;--deep:#072329;--line:#1d444b;--ink:#e9fbfa;--soft:#a5c6c8;--cy:#6fe0e0;--co:#ff6250;--ice:#dcf5f3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,52px);font-weight:700}
+h3{font-size:clamp(23px,2.7vw,32px);font-weight:700}
+p{max-width:62ch;text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+button,.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:1.5px solid currentColor;border-radius:99px;background:none;color:inherit;font:600 16px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+button:hover:not(:disabled),.btn:hover{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.5;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+.tema{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px clamp(28px,4vw,60px);padding:clamp(32px,4vw,52px) 0;border-top:2px solid currentColor;scroll-margin-top:0}
+.tema>header h3{font-size:25px}.tema>header p{margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+.pj{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:14px;align-items:start;align-content:start;scroll-margin-top:24px}
+.pj h3{font-size:23px;margin-top:6px}.pj>.fig,.pj>.tela{align-self:stretch}
+.pj>.fig{width:100%}
+.tech{font-weight:600;font-size:15px}
+.dark .tech{color:var(--cy)}
+
+/* abertura */
+#topo{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(90% 70% at 85% 100%,#0d4148,transparent 70%),radial-gradient(70% 60% at 10% 0,#3a1c20,transparent 70%),var(--bg)}
+#rede{position:absolute;inset:0;width:100%;height:100%}
+nav{position:absolute;z-index:3;top:22px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid #ffffff2b;border-radius:99px;background:#04161af2;text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{border-color:var(--co);color:var(--co)}
+.nome{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+h1{font-size:clamp(45px,8.1vw,124px);font-weight:800;line-height:1}
+h1 span{display:inline-block;line-height:1;white-space:nowrap}
+h1 .l{display:flex;justify-content:center;gap:.32em}
+h1 .dev{color:var(--co)}
+h1.on span{color:transparent}
+.nome p{margin-top:22px;padding:0 18px;color:var(--soft);font-size:clamp(16px,1.5vw,19px)}
+#nos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px;padding:0 16px;pointer-events:auto}
+#nos a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1.5px solid var(--cy);border-radius:10px;background:#04161af2;text-decoration:none;font-weight:600;font-size:16px;transition:background .2s,color .2s}
+#nos a:hover{background:var(--cy);color:#04161a}
+@media(max-width:820px){h1{font-size:clamp(42px,12.6vw,96px)}h1 .l{flex-direction:column;align-items:center;gap:0}}
+@media(max-width:560px){#nos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#nos a{font-size:15px;padding:6px 8px;line-height:1.2}}
+
+.coral{background:var(--co);color:#1b0604}
+.coral :focus-visible{outline-color:#1b0604}
+.coral .btn:hover,.coral button:hover{background:#1b0604;color:var(--co)}
+.fluxo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;counter-reset:n}
+.fluxo li{counter-increment:n;display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border-radius:10px;background:#0e363d;font-weight:600;font-size:14px;line-height:1.2}
+.fluxo li::before{content:counter(n);color:var(--cy);font-weight:700;font-size:16px}
+.fluxo li:last-child{background:var(--co);color:#1b0604}.fluxo li:last-child::before{color:#1b0604}
+@media(max-width:1000px){.tema{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr);gap:52px}.pj{display:flex;flex-direction:column;align-items:stretch}}
+
+/* no ar */
+.ice{background:var(--ice);color:#04161a}
+.ice :focus-visible{outline-color:#04161a}
+.ice .btn:hover{background:#04161a;color:var(--ice)}
+.ice h2,.dark>.in>h2{margin-bottom:clamp(32px,5vw,60px)}
+.tela{display:block;border-radius:14px;overflow:hidden;background:#04161a;padding-top:26px;position:relative;box-shadow:0 26px 50px -24px #04161a99}
+.tela::before{content:"";position:absolute;left:14px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--co);box-shadow:14px 0 #f3c64e,28px 0 var(--cy)}
+.tela img{width:100%;height:100%;aspect-ratio:8/5;object-fit:cover;object-position:top}
+
+/* diagramas */
+.fig{color:var(--ink);background:var(--deep);border-radius:18px;padding:clamp(18px,2.6vw,30px);min-height:292px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.no{border-radius:10px;padding:11px 12px;background:#0e363d;font-weight:600;font-size:15px;line-height:1.25;text-align:center}
+.no small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.no.k{background:var(--co);color:#1b0604}.no.k small{color:#1b0604}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fio{height:22px;margin:-14px 25%;border:2px solid var(--cy);border-top:0;position:relative}
+.fio::after,.reto{content:"";width:2px;height:20px;background:var(--cy)}
+.fio::after{position:absolute;left:calc(50% - 1px);top:100%;height:12px}
+.reto{margin:-14px auto}.fio+.no{margin-top:12px}
+.pod{transition:background .3s,color .3s}.pod.off{background:var(--co);color:#1b0604}.pod.off small{color:#1b0604}
+.fig .btns{margin-top:4px}
+.cap{font-size:14px;color:var(--soft);line-height:1.4}
+#log{font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:68px;overflow-wrap:anywhere}
+#log b{color:var(--cy)}#log .w b{color:var(--co)}
+@media(max-width:480px){.est{grid-template-columns:minmax(0,1fr)}}
+.est .no{transition:background .3s,color .3s}
+
+/* edugram */
+.palco{overflow:hidden;height:314px;justify-content:flex-start;background:#0d4148}
+.cel{align-self:center;width:min(260px,100%);border:8px solid #04161a;border-radius:38px;background:var(--ice);color:#04161a;padding:20px 16px 22px;box-shadow:0 34px 60px -26px #000}
+.cel>b{font:700 19px Unbounded,sans-serif}
+.st{display:flex;gap:10px;margin:14px 0}.st i{flex:1;aspect-ratio:1;border-radius:50%;border:3px solid var(--ice);outline:3px solid var(--co);background:linear-gradient(160deg,#6fe0e0 50%,#0d4148 50%)}
+.st i:nth-child(even){background:linear-gradient(160deg,#f3c64e 50%,#ff6250 50%)}
+.cel svg{display:block;width:100%;border-radius:12px}
+
+/* experiência */
+.xp{background:#0d4148}.xp h2{margin-bottom:clamp(32px,5vw,60px)}
+.xp .tema{border-color:#3b7780}.xp .tema>header p{color:#c3dfe0}
+.xp .tech{color:var(--cy)}.xp .cap{color:#c3dfe0}
+.cargo{display:grid;gap:12px}.cargo+.two{margin-top:34px}
+h4{margin:0;font:700 23px/1.15 Unbounded,system-ui,sans-serif}
+.xp .pj{grid-row:span 4}
+.xp .tri{gap:8px}.xp .tri .no{padding:11px 2px;font-size:14px}
+.tres{margin-inline:16%}.tres::before{content:"";position:absolute;left:calc(50% - 1px);top:0;width:2px;height:22px;background:var(--cy)}
+@media(max-width:560px){nav{gap:5px}nav a{padding:0 10px;font-size:14px}}
+
+/* stack e contato */
+.usos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,3vw,40px)}
+dt{font:700 19px/1.25 Unbounded,sans-serif;color:var(--cy);margin-bottom:8px}
+dd a{text-decoration-color:var(--co);text-decoration-thickness:2px;text-underline-offset:3px}dd a:hover{color:var(--co)}
+.dark .tema{border-color:var(--line)}.dark .tema>header p{color:var(--soft)}
+.mais{max-width:none;padding-top:26px;border-top:2px solid var(--line);color:var(--soft)}
+@media(max-width:640px){.usos{grid-template-columns:minmax(0,1fr)}}
+#contato .mail{display:block;margin:26px 0;font:700 clamp(17px,3.7vw,46px)/1.2 Unbounded,sans-serif;overflow-wrap:anywhere;text-underline-offset:.16em;text-decoration-thickness:2px}
+footer{padding:26px max(5vw,18px);color:var(--soft);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{display:inline-block;padding:10px 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* estilo em camadas sobre a base */
+button,.btn{border-radius:10px;border-width:1px;border-color:#3b7780;padding:8px 18px}
+button:hover:not(:disabled),.btn:hover{background:#0d4148;color:var(--ink);border-color:var(--cy)}
+.btn.p{background:var(--co);border-color:var(--co);color:#1b0604}.btn.p:hover{background:#ff8274;color:#1b0604}
+h2 i{font-style:normal;font-weight:500;color:var(--co)}h2 i+i{color:var(--cy)}
+nav a{border:0;background:none;padding:0 14px;border-radius:10px}
+nav a::before,nav a::after{color:var(--co);opacity:0;transition:opacity .2s;white-space:pre}
+nav a:not(.p)::before{content:"< "}nav a:not(.p)::after{content:" />"}
+nav a:hover{color:var(--ink)}nav a:hover::before,nav a:hover::after{opacity:1}
+nav{gap:0;background:linear-gradient(#04161af2 60%,#04161a00);top:0;padding:14px 12px 30px}
+nav a.p{background:var(--co);color:#1b0604;margin-left:10px}nav a.p:hover{background:#ff8274;color:#1b0604}
+#projetos,#stack{background:radial-gradient(#12343a 1.2px,transparent 1.3px) 0 0/28px 28px var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.chips button{gap:10px;border-radius:99px;background:#04161a;border-color:#2a5a62;font-weight:500}
+.chips button::before{content:"";width:16px;height:16px;border-radius:5px;border:1.5px solid #7fa3a6;flex:none}
+.chips button[aria-pressed=true]{background:#0d4148;border-color:var(--cy);font-weight:600}
+.chips button[aria-pressed=true]::before{background:var(--co) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231b0604' stroke-width='2.6'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E");border-color:var(--co)}
+.card{border:1px solid #23505a;border-radius:18px;background:#061c21;padding:14px 14px 20px;transition:background .25s,border-color .25s}
+.card p{font-size:16px}.card .tech{color:var(--cy);font-size:15px}
+#trilho{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0}
+#trilho{overflow-anchor:none}#gira .play,#gira.parado .pause{display:none}#gira.parado .play{display:block}
+#trilho::-webkit-scrollbar{display:none}
+#trilho li{flex:0 0 min(86%,430px);scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
+#trilho li.on{background:#0b333a;border-color:var(--cy)}
+#trilho h3,.card h4{font-size:21px;padding:6px 6px 0}#trilho p,.par2 .card>p{padding:0 6px}
+#trilho .tech{margin-top:auto}#trilho .btns{padding:4px 6px 0}
+.midia{position:relative;height:292px;border-radius:10px;overflow:hidden;background:var(--deep)}
+.midia img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.midia .fig{height:100%;min-height:0;border-radius:0;padding:44px 16px 14px;gap:12px}
+.midia .palco{padding-top:50px}
+.midia .fig button{padding:8px 14px}
+.tag{position:absolute;left:10px;top:10px;padding:4px 11px;border-radius:99px;background:#04161a;font-size:14px;font-weight:600}
+.midia img+.tag{top:auto;bottom:10px}
+@media(max-width:560px){.xp .tri .no{font-size:13px;letter-spacing:-.02em}.xp .tri{gap:6px}.par2 .fig{padding:14px}}
+.est .no{padding:11px 4px;font-size:14px}.midia .est{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px;color:var(--soft);font-size:15px}
+.ctrl button{width:46px;height:46px;padding:0;justify-content:center;border-radius:50%;color:var(--ink)}
+.ctrl svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#pts{display:flex;gap:7px}#pts i{width:8px;height:8px;border-radius:9px;background:#2a5a62;transition:width .25s,background .25s}#pts i.on{width:26px;background:var(--co)}
+/* experiência em linha do tempo */
+.linha{border-left:2px solid #3b7780;margin-left:7px;display:grid;gap:clamp(44px,6vw,72px)}
+.linha article{position:relative;padding-left:clamp(24px,4vw,52px);display:grid;gap:10px;scroll-margin-top:30px}
+.linha article::before{content:"";position:absolute;left:-9px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--co);box-shadow:0 0 0 6px #0d4148}
+.quando{color:#c3dfe0}.linha h3{font-size:clamp(21px,2.4vw,30px)}
+.mil{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin:18px 0 12px}
+.mil b{font:800 clamp(54px,9.4vw,124px)/1 Unbounded,sans-serif;letter-spacing:-.03em}.mil p{flex:1 1 260px;max-width:34ch;font-size:19px}
+.par2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.par2 .card{display:flex;flex-direction:column;gap:12px;background:#093339;border-color:#3b7780}.par2 .fig{border-radius:10px;padding:18px;min-height:270px}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:14px;margin:14px 0 8px}
+.areas li{border:1px solid #3b7780;border-radius:16px;background:#093339;padding:18px}
+.areas h4{font-size:17px;margin-bottom:8px}.areas p{font-size:16px;color:#c3dfe0}
+.linha article>.tech{max-width:none}
+.telas{display:flex;justify-content:center;align-items:center;gap:14px;height:386px;padding:16px;border-radius:10px;background:var(--deep);overflow:hidden}
+.telas img{flex:0 1 auto;width:auto;max-width:100%;max-height:100%;height:auto;border-radius:9px}
+.telas .x{width:38%}.par2 .btns{margin-top:auto;padding:6px 6px 0}
+@media(max-width:1100px){.telas .x{display:none}}
+#sobre{background:#061c21}
+#sobre .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:26px clamp(28px,5vw,72px)}
+#sobre .in>div{display:grid;gap:18px}#sobre .abre{font:600 clamp(22px,2.7vw,34px)/1.28 Unbounded,system-ui,sans-serif;max-width:none;text-wrap:balance}
+#sobre a{text-decoration-color:var(--co);text-decoration-thickness:2px;text-underline-offset:3px}#sobre a:hover{color:var(--co)}
+@media(max-width:820px){#sobre .in{grid-template-columns:minmax(0,1fr)}}
+/* tecnologias acesas */
+.guia{color:var(--soft)}#stack h2+.guia{margin-top:16px}#stack .in>.guia:last-child{margin-top:34px}
+.tec{margin-top:38px}.tec h3{font-size:21px;margin-bottom:16px}
+.usos{border:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.usos div{display:block;border:1px solid #23505a;border-radius:16px;background:#061c21;padding:18px 18px 20px;transition:background .25s,border-color .25s}
+.usos dt{display:flex;align-items:center;gap:11px;font-size:17px;color:var(--ink);margin-bottom:9px}
+.usos dt::before{content:"";width:9px;height:9px;border-radius:50%;background:#3b7780;flex:none;transition:background .25s,box-shadow .25s}
+.usos dd{font:400 16px/1.5 Figtree,system-ui,sans-serif;color:var(--soft)}
+.usos .on{background:#0d4148;border-color:var(--cy)}.usos .on dt::before{background:var(--co);box-shadow:0 0 0 5px #ff625040}.usos .on dd{color:var(--ink)}
+#contato .in{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+#contato h2{margin:0}#contato h2 i{color:#1b0604;opacity:.5}#contato .mail{margin:16px 0 0;font-size:clamp(16px,2.3vw,27px)}
+#contato .btn,#contato button{background:#fff;color:#1b0604;border-color:#fff}#contato .btn:hover,#contato button:hover{background:#1b0604;color:#fff;border-color:#1b0604}
+@media(max-width:760px){.par2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){nav a{padding:0 7px;font-size:14px}nav a:not(.p)::before,nav a:not(.p)::after{display:none}nav a.p{margin-left:4px;padding:0 12px}.midia .fig{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="topo">
+  <canvas id="rede" aria-hidden="true"></canvas>
+  <nav aria-label="Seções"><a href="#projetos">Portfólio</a><a href="#experiencia">Experiência</a><a href="#stack">Tecnologias</a><a class="p" href="#contato">Contato</a></nav>
+  <div class="nome">
+    <h1 aria-label="Luiza Bordignon dev"><div class="l"><span>luiza</span><span>bordignon</span></div><span class="dev">dev</span></h1>
+    <p>Dev full stack na DevConnection. Criciúma, SC.</p>
+    <div id="nos"><a href="#projetos" data-t="0">Sistemas completos</a><a href="#projetos" data-t="1">Sites e apps no ar</a><a href="#projetos" data-t="2">APIs e arquitetura</a><a href="#projetos" data-t="3">Infra e nuvem</a></div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="sobre"><div class="in">
+  <h2><i aria-hidden="true">&lt;</i> Sobre <i aria-hidden="true">/&gt;</i></h2>
+  <div>
+    <p class="abre">Comecei no suporte e virei dev resolvendo os problemas que eu mesma tinha no trabalho.</p>
+    <p>Na <a href="#thomson-reuters">Thomson Reuters</a>, abrir um chamado para o segundo nível era manual e sempre faltava alguma coisa. Criei do zero uma extensão que lê o atendimento, usa IA e preenche a solicitação no padrão interno. Ela foi integrada ao PowerTools, plugin usado por mais de mil pessoas.</p>
+    <p>Hoje sou desenvolvedora full stack na <a href="#devconnection">DevConnection</a>, onde trabalho em produtos bem diferentes entre si, da modelagem do banco ao deploy. Também curso Engenharia de Software na UNISATC.</p>
+  </div>
+</div></section>
+
+<section class="band" id="projetos"><div class="in">
+  <h2><i aria-hidden="true">&lt;</i> Portfólio <i aria-hidden="true">/&gt;</i></h2>
+  <div class="chips" id="temas" role="group" aria-label="Temas"><button type="button" aria-pressed="false" data-t="0">Sistemas completos</button><button type="button" aria-pressed="false" data-t="1">Sites e apps no ar</button><button type="button" aria-pressed="false" data-t="2">APIs e arquitetura</button><button type="button" aria-pressed="false" data-t="3">Infra e nuvem</button></div>
+  <ul id="trilho" tabindex="0" aria-label="Projetos">
+      <li class="card" id="systemos" data-t="0">
+        <div class="midia"><img src="systemos.webp" alt="Painel do SystemOS com totais por etapa e ordens recentes" width="1200" height="750"><span class="tag">Sistemas completos</span></div>
+        <h3>SystemOS</h3>
+        <p>Gestão de ordens de serviço para assistência técnica. O sistema só deixa avançar para a etapa certa, e toda mudança fica registrada com data e responsável.</p>
+        <p class="tech">TypeScript, Express, Prisma, PostgreSQL, React</p>
+        <div class="btns"><a class="btn" href="https://github.com/LuizaBordignon/SystemOS">Ver código</a></div>
+      </li>
+      <li class="card" id="contas" data-t="0">
+        <div class="midia"><img src="contas.webp" alt="Tela de lançamentos com contas a pagar e a receber" width="1200" height="750"><span class="tag">Sistemas completos</span></div>
+        <h3>Contas a pagar e receber</h3>
+        <p>Controle financeiro para uma pequena empresa. Avisa por e-mail quando uma conta está para vencer e fecha o período em segundo plano, mandando o CSV no final.</p>
+        <p class="tech">Laravel, PostgreSQL, React, Docker Compose</p>
+        <div class="btns"><a class="btn" href="https://github.com/LuizaBordignon/devconnectionn">Ver código</a></div>
+      </li>
+      <li class="card" id="artfox" data-t="1">
+        <div class="midia"><img src="artfox.webp" alt="Página inicial da ArtFox" width="1200" height="750"><span class="tag">Sites e apps no ar</span></div>
+        <h3>ArtFox</h3>
+        <p>Site de uma empresa de comunicação visual de Urussanga. Tem os serviços, os trabalhos feitos e o caminho para pedir orçamento.</p>
+        <p class="tech">React, Vite, React Router, Tailwind CSS</p>
+        <div class="btns"><a class="btn p" href="https://artfox.vercel.app">Abrir site</a><a class="btn" href="https://github.com/LuizaBordignon/artfox">Ver código</a></div>
+      </li>
+      <li class="card" id="tarefas" data-t="1">
+        <div class="midia"><img src="tarefas.webp" alt="Tela do Minhas Tarefas com contadores, busca e cartões" width="1200" height="750"><span class="tag">Sites e apps no ar</span></div>
+        <h3>Minhas Tarefas</h3>
+        <p>Lista de tarefas com busca, filtros e 32 testes. Escrevi o SQL sem ORM e comparei a busca com e sem índice em 50 mil registros. A primeira visita pode demorar, porque a API hiberna.</p>
+        <p class="tech">React, Node, Express, PostgreSQL, shadcn/ui</p>
+        <div class="btns"><a class="btn p" href="https://climba-todo.vercel.app">Abrir app</a><a class="btn" href="https://github.com/LuizaBordignon/climba-todo">Ver código</a></div>
+      </li>
+      <li class="card" id="cidadeativa" data-t="2">
+        <div class="midia"><div class="fig">
+          <div class="tri est"><div class="no k">Aberta</div><div class="no">Atendendo</div><div class="no">Concluída</div></div>
+          <div class="btns"><button id="atender" type="button">Atender</button><button id="concluir" type="button">Concluir</button><button id="nova" type="button">Nova</button></div>
+          <div id="log" aria-live="polite"></div>
+        </div><span class="tag">APIs e arquitetura</span></div>
+        <h3>CidadeAtiva</h3>
+        <p>API para registrar problemas da cidade e acompanhar o atendimento. Tente concluir antes de atender: ela recusa e registra o aviso no log. Feita em trio na faculdade.</p>
+        <p class="tech">Node, Express, TypeORM, PostgreSQL, Zod</p>
+        <div class="btns"><a class="btn" href="https://github.com/LuizaBordignon/CidadesInteligentes">Ver código</a></div>
+      </li>
+      <li class="card" id="biblioteca" data-t="2">
+        <div class="midia"><div class="fig">
+        <div class="par"><div class="no">REST<small>porta 8080</small></div><div class="no">gRPC<small>porta 8081</small></div></div>
+        <div class="fio"></div>
+        <div class="no k">Domínio<small>a regra de empréstimo mora só aqui</small></div>
+        <div class="reto"></div>
+        <div class="no">Repositórios e PostgreSQL</div>
+      </div><span class="tag">APIs e arquitetura</span></div>
+        <h3>BibliotecaApi</h3>
+        <p>Empréstimo de livros por REST e por gRPC, com os dois usando a mesma regra: precisa ter exemplar e a pessoa pode ficar com até três livros. Trabalho em grupo.</p>
+        <p class="tech">C#, .NET 10, gRPC, EF Core, Docker</p>
+        <div class="btns"><a class="btn" href="https://github.com/LuizaBordignon/gRPC_BibliotecaApi">Ver código</a></div>
+      </li>
+      <li class="card" id="kubernetes" data-t="3">
+        <div class="midia"><div class="fig">
+        <div class="no k">Service do backend<small>divide o tráfego entre os pods</small></div>
+        <div class="par"><div class="no pod">Pod A<small>No ar, 0 reinícios</small></div><div class="no pod">Pod B<small>No ar, 0 reinícios</small></div></div>
+        <div class="btns"><button id="crash" type="button">Derrubar um pod</button></div>
+        <p class="cap" id="k8s" aria-live="polite">Simulação. Clique e veja ele voltar.</p>
+      </div><span class="tag">Infra e nuvem</span></div>
+        <h3>Tarefas no Kubernetes</h3>
+        <p>Um CRUD pequeno que fiz para aprender Kubernetes. O backend roda em dois pods e tem uma rota que derruba o processo de propósito.</p>
+        <p class="tech">Elysia, Bun, TypeScript, React, Docker, Kind</p>
+        <div class="btns"><a class="btn" href="https://github.com/LuizaBordignon/Kubernetes">Ver código</a></div>
+      </li>
+      <li class="card" id="edugram" data-t="3">
+        <div class="midia"><div class="fig palco"><div class="cel" role="img" aria-label="Ilustração de um celular com stories e uma foto de capelo de formatura">
+    <b>edugram</b><div class="st"><i></i><i></i><i></i><i></i></div>
+    <svg viewBox="0 0 240 230"><path fill="#ff6250" d="M0 0h240v230H0z"/><circle cx="178" cy="62" r="34" fill="#f3c64e"/><path fill="#d9412f" d="M0 178q70-40 130-12t110-14v78H0z"/><path fill="#072329" d="M70 112v42q50 30 100 0v-42z"/><path fill="#04161a" d="M120 112v57q28 0 50-15v-42z"/><path fill="#0d4148" d="M120 62 28 102l92 40 92-40z"/><path fill="#155a63" d="M120 62 28 102l92 6z"/><path d="m120 102 72 14v44" fill="none" stroke="#f3c64e" stroke-width="4"/><path fill="#f3c64e" d="m186 158-6 28h24l-6-28z"/></svg>
+  </div></div><span class="tag">Infra e nuvem</span></div>
+        <h3>edugram</h3>
+        <p>Um “Instagram” que fiz de presente para uma formatura na família, com stories, feed e reels. As fotos e os vídeos ficam em um bucket privado.</p>
+        <p class="tech">React, Express, Cloudflare R2, Docker</p>
+        <div class="btns"><a class="btn" href="https://github.com/LuizaBordignon/formatura-eduarda">Ver código</a></div>
+      </li>
+  </ul>
+  <div class="ctrl"><button type="button" id="ant" aria-label="Projetos anteriores"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div id="pts" aria-hidden="true"></div><button type="button" id="prox" aria-label="Próximos projetos"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" id="gira" aria-label="Pausar o carrossel"><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg></button><span>SystemOS e Contas com dados de exemplo.</span></div>
+</div></section>
+
+<section class="band xp" id="experiencia"><div class="in">
+  <h2><i aria-hidden="true">&lt;</i> Experiência <i aria-hidden="true">/&gt;</i></h2>
+  <div class="linha">
+    <article id="devconnection">
+      <p class="quando">Desde setembro de 2026</p>
+      <h3>Dev full stack na DevConnection</h3>
+      <p>Desenvolvo produtos bem diferentes entre si, como sistemas para farmácia, para médicos e para jogos. Participo das decisões de arquitetura e da implementação, do banco de dados ao deploy.</p>
+      <ul class="areas"><li><h4>Arquitetura e backend</h4><p>Sistemas multi-tenant, APIs e serviços, da modelagem de dados às decisões de arquitetura.</p></li><li><h4>Filas com Redis</h4><p>Processamento assíncrono para gerenciar conexões de jogadores e tratar eventos.</p></li><li><h4>Tempo real</h4><p>Conexão P2P para a comunicação entre jogadores.</p></li><li><h4>IA com RAG</h4><p>Recomendação de produtos, integração e orquestração de LLMs.</p></li><li><h4>Pagamentos</h4><p>Gateways, webhooks do Asaas e da Stripe, assinaturas e cobrança.</p></li><li><h4>Segurança</h4><p>Proteção de plataformas de distribuição de jogos com ClamAV, sandbox de execução e CSP.</p></li><li><h4>Infra e deploy</h4><p>VPS, Dokploy, Cloudflare R2, buckets privados e rotinas de backup.</p></li><li><h4>Testes e performance</h4><p>Playwright, mutation testing e otimização de aplicações e infraestrutura.</p></li></ul>
+      <p class="tech">Go, TypeScript, React, Bun, PHP, Laravel, PostgreSQL, Redis, Docker, Kubernetes, Dokploy, Cloudflare R2, Stripe, Asaas, OpenAI, Claude Code, Playwright</p>
+    </article>
+    <article id="thomson-reuters">
+      <p class="quando">Maio de 2024 a setembro de 2026</p>
+      <h3>Analista de suporte na Thomson Reuters</h3>
+      <p>Atendia clientes no primeiro nível e criava ferramentas para resolver os problemas que eu e o time tínhamos no dia a dia.</p>
+      <div class="mil"><b>+1.000</b><p>usuários no PowerTools, projeto em equipe que o time da Domínio oficializou.</p></div>
+      <div class="par2">
+        <div class="card" id="powertools">
+          <div class="telas"><img src="ss-checklist.webp" width="283" height="350" alt="Janela Verifique antes de abrir a SS, com nove verificações sugeridas pela IA" loading="lazy"><img class="x" src="ss-gerando.webp" width="268" height="192" alt="Janela Gerando sugestão de SS, enviando para a IA" loading="lazy"></div>
+          <h4>Extensão com IA no PowerTools</h4>
+          <p>Eu mesma abria esses chamados e sabia o trabalho que dava, então criei a extensão do zero. Ela lê o atendimento do primeiro nível, manda para a IA e preenche a solicitação de suporte (SS) para o segundo nível, no padrão interno, com verificações sugeridas, aviso de arquivo faltando e checklist de testes.</p>
+          <p>Antes faltavam itens e testes. Depois dela, a equipe passou a bater as metas com mais consistência. A extensão foi integrada ao PowerTools e passei a ajudar no desenvolvimento dele.</p>
+          <p class="tech">JavaScript, extensão de navegador, IA</p>
+          <div class="btns"><a class="btn" href="https://www.linkedin.com/posts/luizabordignon_nos-%C3%BAltimos-meses-desenvolvi-do-zero-uma-activity-7457613985463386112-v-0n">Ver post no LinkedIn</a></div>
+        </div>
+        <div class="card" id="bancos-ftp">
+          <div class="telas"><img src="st-link.webp" width="212" height="334" alt="Tela Envio de Backup do Support Tools, com o link gerado para o cliente" loading="lazy"><img class="x" src="st-envio.webp" width="212" height="200" alt="Tela em que o cliente seleciona e envia o arquivo" loading="lazy"></div>
+          <h4>Support Tools 2.0</h4>
+          <p>Fiz nas férias, para um problema do suporte da Domínio: enviar e baixar bancos de clientes por FTP exigia digitar caminhos e nomes de arquivos à mão, com risco de erro.</p>
+          <p>Na ferramenta, o suporte escolhe a pasta e gera um link. O cliente envia ou baixa o arquivo por ele. Também fiz o levantamento das necessidades e defini as regras.</p>
+          <p class="tech">Python, Flask, SQLite, FTP, JavaScript</p>
+          <div class="btns"><a class="btn" href="https://www.linkedin.com/posts/luizabordignon_ol%C3%A1-rede-durante-minhas-f%C3%A9rias-desenvolvi-activity-7427868529007333376-fvSI">Ver post no LinkedIn</a></div>
+        </div>
+      </div>
+    </article>
+    <article id="unisatc">
+      <p class="quando">2025 a 2028</p>
+      <h3>Engenharia de Software na UNISATC</h3>
+      <p>Graduação em andamento. A CidadeAtiva e a BibliotecaApi são trabalhos de lá.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="stack"><div class="in">
+  <h2><i aria-hidden="true">&lt;</i> Tecnologias <i aria-hidden="true">/&gt;</i></h2>
+  <p class="guia">Marque um trabalho ou projeto e veja acender o que usei nele.</p>
+  <div class="chips" id="onde" role="group" aria-label="Trabalhos e projetos"><button type="button" aria-pressed="true" data-h="devconnection">DevConnection</button><button type="button" aria-pressed="false" data-h="powertools bancos-ftp">Thomson Reuters</button><button type="button" aria-pressed="false" data-h="systemos">SystemOS</button><button type="button" aria-pressed="false" data-h="contas">Contas</button><button type="button" aria-pressed="false" data-h="artfox">ArtFox</button><button type="button" aria-pressed="false" data-h="tarefas">Minhas Tarefas</button><button type="button" aria-pressed="false" data-h="cidadeativa">CidadeAtiva</button><button type="button" aria-pressed="false" data-h="biblioteca">BibliotecaApi</button><button type="button" aria-pressed="false" data-h="kubernetes">Kubernetes</button><button type="button" aria-pressed="false" data-h="edugram">edugram</button></div>
+  <section class="tec"><h3>Back-end</h3><dl class="usos"><div><dt>Node.js e Express</dt><dd>APIs com validação, login por JWT, logs e testes. <a href="#systemos">SystemOS</a>, <a href="#tarefas">Minhas Tarefas</a>, <a href="#cidadeativa">CidadeAtiva</a> e <a href="#edugram">edugram</a>.</dd></div><div><dt>PHP e Laravel</dt><dd>API com token, filas, tarefas agendadas e avisos por e-mail no <a href="#contas">Contas</a>. Também projetos na <a href="#devconnection">DevConnection</a>.</dd></div><div><dt>Go</dt><dd>Uso em projetos na <a href="#devconnection">DevConnection</a>.</dd></div><div><dt>Python e Flask</dt><dd><a href="#bancos-ftp">Support Tools</a>, ferramenta que fiz na Thomson Reuters. Também usei pandas para limpar e organizar dados.</dd></div><div><dt>C# e .NET</dt><dd>REST e gRPC na <a href="#biblioteca">BibliotecaApi</a>.</dd></div><div><dt>Tempo real e P2P</dt><dd>Comunicação entre jogadores em sistemas de jogos da <a href="#devconnection">DevConnection</a>.</dd></div><div><dt>Java e Spring Boot</dt><dd>Primeiras APIs REST, em exercícios da faculdade.</dd></div></dl></section>
+  <section class="tec"><h3>Front-end</h3><dl class="usos"><div><dt>React e Vite</dt><dd>Painéis, formulários e filtros no <a href="#systemos">SystemOS</a>, <a href="#tarefas">Minhas Tarefas</a>, <a href="#contas">Contas</a> e <a href="#edugram">edugram</a>. Site da <a href="#artfox">ArtFox</a>. Também uso na <a href="#devconnection">DevConnection</a>.</dd></div><div><dt>TypeScript</dt><dd><a href="#systemos">SystemOS</a> e <a href="#kubernetes">Tarefas no Kubernetes</a>, do servidor à tela. Também projetos na <a href="#devconnection">DevConnection</a>.</dd></div><div><dt>JavaScript</dt><dd>Extensão que preenche solicitações de suporte com IA, no <a href="#powertools">PowerTools</a>.</dd></div><div><dt>Tailwind CSS e shadcn/ui</dt><dd><a href="#artfox">ArtFox</a> e <a href="#tarefas">Minhas Tarefas</a>.</dd></div></dl></section>
+  <section class="tec"><h3>Bancos de dados</h3><dl class="usos"><div><dt>PostgreSQL</dt><dd>Índices de busca e paginação no <a href="#tarefas">Minhas Tarefas</a>. Views, functions, procedures e triggers no <a href="https://github.com/LuizaBordignon/baroness-banco2">Hotel Baroness</a>, feito em equipe. Também uso na <a href="#devconnection">DevConnection</a>.</dd></div><div><dt>Redis</dt><dd>Filas para conexões de jogadores e processamento de eventos na <a href="#devconnection">DevConnection</a>.</dd></div><div><dt>Prisma, TypeORM e EF Core</dt><dd>Migrations e consultas no <a href="#systemos">SystemOS</a>, na <a href="#cidadeativa">CidadeAtiva</a> e na <a href="#biblioteca">BibliotecaApi</a>.</dd></div><div><dt>SQLite</dt><dd>Controle dos links no <a href="#bancos-ftp">Support Tools</a>.</dd></div></dl></section>
+  <section class="tec"><h3>Infra e IA</h3><dl class="usos"><div><dt>Docker</dt><dd>Seis serviços juntos no <a href="#contas">Contas</a>. Também na <a href="#biblioteca">BibliotecaApi</a>, na <a href="#cidadeativa">CidadeAtiva</a>, no <a href="#edugram">edugram</a> e na <a href="#devconnection">DevConnection</a>.</dd></div><div><dt>Kubernetes</dt><dd>Réplicas e verificações de saúde no <a href="#kubernetes">Tarefas no Kubernetes</a>. Também uso na <a href="#devconnection">DevConnection</a>.</dd></div><div><dt>Nuvem</dt><dd>VPS, Dokploy, Cloudflare R2 e backups na <a href="#devconnection">DevConnection</a>. R2 também no <a href="#edugram">edugram</a>. Vercel, Render e Neon no <a href="#tarefas">Minhas Tarefas</a>.</dd></div><div><dt>IA e RAG</dt><dd>Sugestões a partir do atendimento no <a href="#powertools">PowerTools</a>. RAG para recomendar produtos e orquestração de LLMs na <a href="#devconnection">DevConnection</a>.</dd></div><div><dt>Claude Code</dt><dd>Uso na <a href="#devconnection">DevConnection</a>. No <a href="#tarefas">Minhas Tarefas</a>, ajudou na implementação e as decisões de arquitetura foram minhas.</dd></div></dl></section>
+  
+  <section class="tec"><h3>Pagamentos, segurança e testes</h3><dl class="usos"><div><dt>Stripe e Asaas</dt><dd>Gateways, webhooks, assinaturas e cobrança na <a href="#devconnection">DevConnection</a>.</dd></div><div><dt>Segurança</dt><dd>ClamAV, sandbox de execução e CSP em plataformas de jogos da <a href="#devconnection">DevConnection</a>.</dd></div><div><dt>Playwright</dt><dd>Testes automatizados na <a href="#devconnection">DevConnection</a>, junto com mutation testing.</dd></div></dl></section>
+  <p class="guia">Também já estudei Vue, C, MySQL e Firebase.</p>
+</div></section>
+</main>
+
+<section class="band coral" id="contato"><div class="in">
+  <div><h2><i aria-hidden="true">&lt;</i> Vamos conversar <i aria-hidden="true">/&gt;</i></h2><a class="mail" href="mailto:luizabordignonmoro@gmail.com">luizabordignonmoro@gmail.com</a></div>
+  <div class="btns"><button id="copiar" type="button">Copiar e-mail</button><a class="btn" href="https://www.linkedin.com/in/luizabordignon">LinkedIn</a><a class="btn" href="https://github.com/LuizaBordignon">GitHub</a></div>
+</div></section>
+<footer><div class="in"><span>Luiza Bordignon Moro, DevConnection e UNISATC</span><a href="#topo">Voltar ao topo</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CO='#ff6250',CY='#6fe0e0';
+// trechos reais dos repositórios
+const CODE=[["const TRANSICOES_PERMITIDAS: Record\u003cStatusOS, StatusOS[]> = {","  [StatusOS.AGUARDANDO_DIAGNOSTICO]: [StatusOS.EM_DIAGNOSTICO, StatusOS.CANCELADA],","  [StatusOS.EM_DIAGNOSTICO]: [StatusOS.AGUARDANDO_APROVACAO, StatusOS.CANCELADA],","  [StatusOS.AGUARDANDO_APROVACAO]: [StatusOS.APROVADA, StatusOS.CANCELADA],","  [StatusOS.APROVADA]: [StatusOS.EM_MANUTENCAO, StatusOS.CANCELADA],","  [StatusOS.EM_MANUTENCAO]: [StatusOS.AGUARDANDO_PECA, StatusOS.FINALIZADA, StatusOS.CANCELADA],","  [StatusOS.AGUARDANDO_PECA]: [StatusOS.EM_MANUTENCAO, StatusOS.CANCELADA],","  [StatusOS.FINALIZADA]: [StatusOS.ENTREGUE],","  [StatusOS.ENTREGUE]: [],","  [StatusOS.CANCELADA]: [],","};","","// Estados em que o conteúdo da OS (diagnóstico, serviço, valores) já não","// deveria mais ser alterado.","const STATUS_BLOQUEADOS_PARA_EDICAO: StatusOS[] = [StatusOS.ENTREGUE, StatusOS.CANCELADA];","","function calcularValorTotal(valorPecas: Prisma.Decimal | number, valorMaoDeObra: Prisma.Decimal | number) {","  return new Prisma.Decimal(valorPecas).plus(new Prisma.Decimal(valorMaoDeObra));","}","","","export async function listar({ busca, status, limite, deslocamento, coluna, direcao }) {","  const condicoes = [];","  const valores = [];","","  if (busca) {","    valores.push(`%${escaparCurringas(busca)}%`);","    // $${valores.length} monta \"$1\", \"$2\"... conforme os filtros aplicados.","    condicoes.push(`(title ILIKE $${valores.length} OR description ILIKE $${valores.length})`);","  }","","  if (status) {","    valores.push(status);","    condicoes.push(`status = $${valores.length}`);","  }","","  const clausulaWhere = condicoes.length > 0 ? `WHERE ${condicoes.join(' AND ')}` : '';","","  valores.push(limite);","  const placeholderLimite = `$${valores.length}`;","","  valores.push(deslocamento);","  const placeholderOffset = `$${valores.length}`;","","  /**",""],["export class OcorrenciaService {","  constructor(ocorrenciaRepository, ocorrenciaMapper, categoriaService, logger = loggerPadrao) {","    this.ocorrenciaRepository = ocorrenciaRepository;","    this.ocorrenciaMapper = ocorrenciaMapper;","    this.categoriaService = categoriaService;","    this.logger = logger;","  }","","  async criar(dadosValidados) {","    // Lança CategoriaNaoEncontradaError (404) se a categoria não existir.","    await this.categoriaService.buscarPorId(dadosValidados.categoria_id);","","    const duplicada = await this.ocorrenciaRepository.buscarAbertaPorEnderecoECategoria(","      dadosValidados.endereco,","      dadosValidados.categoria_id","    );","","    if (duplicada) {","      this.logger.warn(","        { endereco: dadosValidados.endereco, categoriaId: dadosValidados.categoria_id },","        \"R4: ocorrência duplicada, criação recusada\"","      );","      throw new RegraDeNegocioError(","        'R4: Já existe uma ocorrência ABERTA com este mesmo endereço e categoria.'","      );","    }","","    const dadosParaSalvar = this.ocorrenciaMapper.paraPersistencia(dadosValidados);","    dadosParaSalvar.status = StatusOcorrencia.ABERTA;","","    const salva = await this.ocorrenciaRepository.criar(dadosParaSalvar);","    this.logger.info({ ocorrenciaId: salva.id, status: salva.status }, \"Ocorrência criada\");","    return this.ocorrenciaMapper.paraResposta(salva);","  }","","","  async listar(filtros) {","    const { itens, total } = await this.ocorrenciaRepository.listar(filtros);","    const conteudo = itens.map((occ) => this.ocorrenciaMapper.paraResposta(occ));","    return new PaginaDTO(conteudo, total, filtros.page, filtros.limit);","  }","","  async estatisticas() {","    const porStatus = await this.ocorrenciaRepository.contarPorStatus();",""],["    public async Task\u003cEmprestimo> EmprestarAsync(int livroId, string usuarioNome)","    {","        var livro = await _livroRepository.GetByIdAsync(livroId);","        if (livro == null)","            throw new NotFoundException($\"Livro {livroId} não encontrado.\");","","        if (livro.ExemplaresDisponiveis \u003c= 0)","            throw new BusinessRuleException(\"Livro sem exemplares disponíveis.\");","","        var ativos = await _emprestimoRepository.ContarAtivosPorUsuarioAsync(usuarioNome);","        if (ativos >= 3)","            throw new BusinessRuleException(\"Usuário já possui 3 empréstimos ativos.\");","","        var emprestimo = new Emprestimo","        {","            LivroId = livroId,","            UsuarioNome = usuarioNome,","            DataEmprestimo = DateTime.UtcNow,","            DataDevolucaoPrevista = DateTime.UtcNow.AddDays(14),","            Devolvido = false","        };","","        livro.ExemplaresDisponiveis--;","        await _livroRepository.UpdateAsync(livro);","        await _emprestimoRepository.AddAsync(emprestimo);","","        return emprestimo;","    }","","    public async Task DevolverAsync(int emprestimoId)","    {","        var emprestimo = await _emprestimoRepository.GetByIdAsync(emprestimoId);","        if (emprestimo == null)","            throw new NotFoundException($\"Empréstimo {emprestimoId} não encontrado.\");","","        if (emprestimo.Devolvido)","            throw new BusinessRuleException(\"Empréstimo já foi devolvido.\");","","        emprestimo.Devolvido = true;","        await _emprestimoRepository.UpdateAsync(emprestimo);","","        var livro = await _livroRepository.GetByIdAsync(emprestimo.LivroId);","        if (livro != null)","        {","            livro.ExemplaresDisponiveis++;","            await _livroRepository.UpdateAsync(livro);","        }","    }","}",""],["class SendEntryReminderJob implements ShouldQueue","{","    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;","","    public int $tries = 3;","","    public function __construct(","        public int $entryId,","        public string $reason,","    ) {}","","    public function handle(): void","    {","        $entry = Entry::find($this->entryId);","","        if (!$entry) {","            return;","        }","","        $coluna = $this->reason === 'overdue' ? 'overdue_notified_at' : 'due_soon_notified_at';","","        if ($entry->$coluna !== null) {","            return;","        }","","        Mail::to($entry->user->email)->send(new EntryReminderMail($entry, $this->reason));","","        $entry->update([$coluna => now()]);","    }","}","","apiVersion: apps/v1","kind: Deployment","metadata:","  name: tarefas-backend","spec:","  replicas: 2","  selector:","    matchLabels:","      app: tarefas-backend","  template:","    metadata:","      labels:","        app: tarefas-backend","    spec:","      containers:","        - name: backend","          image: tarefas-backend:1.0","          imagePullPolicy: IfNotPresent","          ports:","            - containerPort: 3000","          readinessProbe:","            httpGet:","              path: /health","              port: 3000","            initialDelaySeconds: 3","            periodSeconds: 5","          livenessProbe:","            httpGet:","              path: /health","              port: 3000","            initialDelaySeconds: 5","            periodSeconds: 10",""]];
+const hero=$('#topo'),cv=$('#rede'),g=cv.getContext('2d'),h1=$('h1');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W=0,H=0,D=1,pts=[],cols=[],r=2,run=false,raf=0;
+const m={x:-999,y:-999};
+
+function build(){
+  const b=hero.getBoundingClientRect();
+  W=b.width;H=b.height;D=Math.min(devicePixelRatio||1,2);
+  cv.width=W*D;cv.height=H*D;
+  tiles();
+  if(still)return;
+  // lê o texto real do h1 e troca cada letra por pontos
+  const o=document.createElement('canvas');o.width=W;o.height=H;
+  const c=o.getContext('2d',{willReadFrequently:true}),cs=getComputedStyle(h1),fs=parseFloat(cs.fontSize);
+  c.font=`800 ${fs}px ${cs.fontFamily}`;
+  for(const s of h1.querySelectorAll('span')){
+    const q=s.getBoundingClientRect(),t=c.measureText(s.textContent),A=t.fontBoundingBoxAscent,Z=t.fontBoundingBoxDescent;
+    c.fillStyle=s.className?'#f00':'#fff';
+    c.fillText(s.textContent,q.left-b.left,q.top-b.top+(q.height-A-Z)/2+A);
+  }
+  const d=c.getImageData(0,0,o.width,o.height).data,gap=Math.max(2.5,fs/29),old=pts;
+  r=gap*.43;pts=[];
+  for(let y=0;y<H;y+=gap)for(let x=0;x<W;x+=gap){
+    const k=((y|0)*o.width+(x|0))*4;
+    if(d[k+3]>120){const e=old[pts.length];pts.push({tx:x,ty:y,x:e?e.x:x+(Math.random()-.5)*220,y:e?e.y:y+(Math.random()-.5)*220,vx:0,vy:0,c:d[k+1]<100?1:0})}
+  }
+  h1.classList.toggle('on',pts.length>0);
+}
+const LH=21,CW=450,spot=document.createElement('canvas'),sg=spot.getContext('2d'),SR=190;
+// pinta cada coluna de código uma vez; depois só desliza a imagem
+const TOK=/(\/\/.*$|^\s*#.*$)|('[^']*'|"[^"]*"|`[^`]*`?)|\b(const|let|return|if|async|await|throw|new|export|class|constructor|function|public|private|var|null|this|use|implements|int|string|void|true|false)\b|\b(\d+)\b|([A-Za-z_$]\w*(?=\())|(\w+|\s+|[^\w\s])/g;
+const PAL=['#7fa3a6','#f3c64e',CO,'#f3c64e',CY,'#d5e8e8'];
+function tiles(){
+  const F='14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',n=Math.ceil(W/CW),cw=W/n;
+  cols=Array.from({length:n},(_,i)=>{
+    const L=CODE[i%CODE.length],c=document.createElement('canvas'),x=c.getContext('2d');
+    c.width=cw*D;c.height=L.length*LH*D;x.scale(D,D);x.font=F;x.textBaseline='middle';
+    const u=x.measureText('m').width;
+    L.forEach((l,k)=>{let px=20;for(const t of l.matchAll(TOK)){x.fillStyle=PAL[t.slice(1).findIndex(v=>v!==undefined)];x.fillText(t[0],px,(k+.5)*LH);px+=t[0].length*u}});
+    return{c,L,u,x:i*cw,w:cw,h:L.length*LH,o:i*137,v:i%2?.16:.26,k:-1,n:0};
+  });
+  spot.width=spot.height=SR*2*D;
+}
+function paint(q,ox,oy,h){for(const c of cols)for(let y=-c.o;y<h+oy;y+=c.h)q.drawImage(c.c,c.x-ox,y-oy,c.w,c.h)}
+function draw(){
+  g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);
+  g.globalAlpha=.3;paint(g,0,0,H);
+  // apaga o código atrás do nome
+  g.globalAlpha=1;g.globalCompositeOperation='destination-out';
+  g.save();g.translate(W/2,H/2);g.scale(Math.max(W*.56,260),H*.3);
+  const v=g.createRadialGradient(0,0,0,0,0,1);v.addColorStop(0,'#000000e6');v.addColorStop(.6,'#000000b8');v.addColorStop(1,'#0000');
+  g.fillStyle=v;g.fillRect(-1,-1,2,2);g.restore();g.globalCompositeOperation='source-over';
+  // linhas sendo digitadas, fora da faixa do nome
+  for(const c of cols){
+    if(!still)c.o=(c.o+c.v)%c.h;
+    const pos=k=>((k*LH-c.o)%c.h+c.h)%c.h,l=c.k<0?'':c.L[c.k],y=pos(c.k);
+    if(c.k<0||c.n>l.length+70||y>H||(y>H*.26&&y<H*.78)){
+      c.k=-1;
+      const k=Math.random()*c.L.length|0,z=pos(k);
+      if(c.L[k].trim().length>12&&z<H-40&&(z<H*.22||z>H*.8)){c.k=k;c.n=c.L[k].search(/\S/)}
+      continue;
+    }
+    c.n+=.45;
+    const e=Math.min(c.w,20+Math.min(c.n,l.length)*c.u);
+    g.drawImage(c.c,0,c.k*LH*D,e*D,LH*D,c.x,y,e,LH);
+    if(e<c.w-10&&(c.n<l.length||(c.n/9|0)%2)){g.fillStyle=CO;g.fillRect(c.x+e+2,y+2,8,LH-4)}
+  }
+  // lanterna em volta do cursor
+  if(m.x>-900){
+    sg.setTransform(D,0,0,D,0,0);sg.globalCompositeOperation='source-over';sg.clearRect(0,0,SR*2,SR*2);
+    paint(sg,m.x-SR,m.y-SR,SR*2);
+    sg.globalCompositeOperation='destination-in';
+    const f=sg.createRadialGradient(SR,SR,0,SR,SR,SR);f.addColorStop(0,'#000');f.addColorStop(1,'#0000');
+    sg.fillStyle=f;sg.fillRect(0,0,SR*2,SR*2);
+    g.drawImage(spot,m.x-SR,m.y-SR,SR*2,SR*2);
+  }
+  for(const p of pts){
+    const dx=p.x-m.x,dy=p.y-m.y,q=dx*dx+dy*dy,R=95;
+    if(q<R*R){const l=Math.sqrt(q)||1,f=(1-l/R)*3.4;p.vx+=dx/l*f;p.vy+=dy/l*f}
+    p.vx=(p.vx+(p.tx-p.x)*.035)*.84;p.vy=(p.vy+(p.ty-p.y)*.035)*.84;p.x+=p.vx;p.y+=p.vy;
+  }
+  for(const c of[0,1]){
+    g.fillStyle=c?CO:'#f4ffff';g.beginPath();
+    for(const p of pts)if(p.c===c){g.moveTo(p.x+r,p.y);g.arc(p.x,p.y,r,0,7)}
+    g.fill();
+  }
+}
+function loop(){if(!run)return;draw();raf=requestAnimationFrame(loop)}
+function go(v){run=v&&!still;cancelAnimationFrame(raf);if(run)loop()}
+
+const at=e=>{const b=hero.getBoundingClientRect();m.x=e.clientX-b.left;m.y=e.clientY-b.top};
+const out=()=>{m.x=m.y=-999};
+hero.addEventListener('pointermove',at);
+hero.addEventListener('pointerleave',out);
+hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')out()});
+hero.addEventListener('pointercancel',out);
+hero.addEventListener('pointerdown',e=>{
+  at(e);
+  for(const p of pts){const dx=p.x-m.x,dy=p.y-m.y,l=Math.hypot(dx,dy)||1,f=Math.max(0,1-l/420)*26;p.vx+=dx/l*f;p.vy+=dy/l*f}
+});
+let t=0,lw=0,lh=0;
+const size=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{
+  if(hero.clientWidth===lw&&hero.clientHeight===lh)return;
+  lw=hero.clientWidth;lh=hero.clientHeight;build();draw()},120)});
+const seen=new IntersectionObserver(e=>go(e[0].isIntersecting));
+const start=()=>{lw=hero.clientWidth;lh=hero.clientHeight;build();draw();size.observe(hero);seen.observe(hero)};
+Promise.race([document.fonts.load('800 80px Unbounded','luiza'),new Promise(f=>setTimeout(f,2500))]).then(start,start);
+
+// Kubernetes
+const pods=$$('.pod'),rs=[0,0];let vez=0;
+$('#crash').onclick=e=>{
+  const b=e.currentTarget,i=vez++%2,p=pods[i],s=p.querySelector('small'),n='AB'[i],o='BA'[i];
+  b.disabled=true;p.classList.add('off');s.textContent='Caiu, reiniciando';
+  $('#k8s').textContent=`Pod ${n} caiu. O Service manda tudo para o Pod ${o}.`;
+  setTimeout(()=>{p.classList.remove('off');rs[i]++;s.textContent=`No ar, ${rs[i]} ${rs[i]>1?'reinícios':'reinício'}`;
+    $('#k8s').textContent=`Pod ${n} voltou sem ninguém mexer. O app não saiu do ar.`;b.disabled=false},2200);
+};
+
+// CidadeAtiva
+const est=$$('.est .no'),log=$('#log');let st=0,id=1,ls=[];
+const diz=(w,x)=>{ls=[...ls,[w,x]].slice(-3);log.innerHTML=ls.map(([w,x])=>`<div class="${w?'w':''}"><b>${w?'WARN':'INFO'}</b> ${x}</div>`).join('')};
+const muda=n=>{st=n;est.forEach((e,i)=>e.classList.toggle('k',i===n))};
+diz(0,'ocorrência 1 criada: ABERTA');
+$('#atender').onclick=()=>st===0?(muda(1),diz(0,`ocorrência ${id}: EM_ATENDIMENTO`)):diz(1,'400: só atende se estiver ABERTA');
+$('#concluir').onclick=()=>st===1?(muda(2),diz(0,`ocorrência ${id}: CONCLUIDA`)):diz(1,'400: só conclui se estiver EM_ATENDIMENTO');
+$('#nova').onclick=()=>{id++;muda(0);diz(0,`ocorrência ${id} criada: ABERTA`)};
+
+
+// carrossel e temas
+const tr=$('#trilho'),li=[...tr.children],dots=$('#pts'),chips=$$('#temas button');
+const suave=still?'auto':'smooth',passo=()=>tr.children[1].offsetLeft-tr.children[0].offsetLeft;
+const atual=()=>Math.round(tr.scrollLeft/passo());
+const limite=()=>Math.floor((tr.scrollWidth-tr.clientWidth)/passo()+.02);
+// passa k cards da frente para o fim (k negativo: do fim para a frente) sem mexer no que está na tela
+const roda=k=>{
+  const x=tr.scrollLeft-k*passo();
+  for(;k>0;k--)tr.append(tr.firstElementChild);
+  for(;k<0;k++)tr.prepend(tr.lastElementChild);
+  tr.scrollLeft=x;
+};
+const vai=p=>tr.scrollTo({left:p*passo(),behavior:suave});
+const anda=d=>{
+  const p=atual();
+  if(p+d<0)roda(-1);else if(p+d>limite())roda(Math.max(1,p));
+  vai(atual()+d);
+};
+const mostra=i=>{
+  const p=[...tr.children].indexOf(li[i]);
+  if(p<=limite())return vai(p);
+  roda(p-li.length);vai(0);
+};
+dots.innerHTML='<i></i>'.repeat(li.length);
+const pinta=()=>{const i=li.indexOf(tr.children[atual()]);[...dots.children].forEach((d,j)=>d.classList.toggle('on',i===j))};
+const tema=t=>{chips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.t===t));li.forEach(l=>l.classList.toggle('on',l.dataset.t===t));if(t!=null){espera(12);mostra(li.findIndex(l=>l.dataset.t===t))}};
+chips.forEach(c=>c.onclick=()=>tema(c.getAttribute('aria-pressed')==='true'?null:c.dataset.t));
+$$('#nos a').forEach(a=>a.addEventListener('click',()=>tema(a.dataset.t)));
+$('#ant').onclick=()=>{espera(12);anda(-1)};
+$('#prox').onclick=()=>{espera(12);anda(1)};
+tr.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&e.target===tr){e.preventDefault();espera(12);anda(d)}});
+tr.addEventListener('scroll',pinta,{passive:true});
+const trilhoRO=new ResizeObserver(pinta);trilhoRO.observe(tr);
+
+// gira sozinho; espera quem está lendo, clicando ou arrastando
+let girando=!still,volta=0,naTela=false;
+function espera(s){volta=Math.max(volta,performance.now()+s*1000)}
+const botao=$('#gira'),mouse=matchMedia('(hover:hover)');
+const rotula=()=>{botao.setAttribute('aria-label',girando?'Pausar o carrossel':'Girar o carrossel');botao.classList.toggle('parado',!girando)};
+botao.onclick=()=>{girando=!girando;volta=0;if(girando)espera(1);rotula()};rotula();
+new IntersectionObserver(([e])=>{if(e.isIntersecting&&!naTela)espera(3.5);naTela=e.isIntersecting},{threshold:.4}).observe(tr);
+['pointerdown','touchmove','wheel'].forEach(t=>tr.addEventListener(t,()=>espera(8),{passive:true}));
+li.forEach(l=>$$(`a[href="#${l.id}"]`).forEach(a=>a.addEventListener('click',()=>espera(15))));
+setInterval(()=>{
+  if(!girando||!naTela||document.hidden||performance.now()<volta)return;
+  if((mouse.matches&&tr.matches(':hover'))||tr.querySelector(':focus-visible'))return espera(1.5);
+  espera(3.5);anda(1);
+},250);
+
+// acende as tecnologias do que estiver marcado
+const usos=$$('.usos div'),onde=$$('#onde button');
+const acende=()=>{
+  const h=onde.filter(b=>b.getAttribute('aria-pressed')==='true').flatMap(b=>b.dataset.h.split(' '));
+  usos.forEach(u=>u.classList.toggle('on',[...u.querySelectorAll('a')].some(a=>h.includes(a.getAttribute('href').slice(1)))));
+};
+onde.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');acende()});
+acende();
+
+$('#copiar').onclick=async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText('luizabordignonmoro@gmail.com');b.textContent='E-mail copiado'}
+  catch{b.textContent='Selecione o e-mail acima'}
+  setTimeout(()=>b.textContent='Copiar e-mail',2200);
+};
+}
+</script>
+</body>
+</html>

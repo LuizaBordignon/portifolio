@@ -34,7 +34,7 @@ var gruposTecnologias = []GrupoTecnologias{
 		},
 		{
 			Nome:  "Python e Flask",
-			Texto: `<a href="#bancos-ftp">Support Tools</a>, ferramenta que fiz na Thomson Reuters. Também usei pandas para limpar e organizar dados.`,
+			Texto: `<a href="#bancos-ftp">Support Tools</a>, sistema de transferência de backups. Também usei pandas para limpar e organizar dados.`,
 			Onde:  []string{"bancos-ftp"},
 		},
 		{
@@ -77,7 +77,7 @@ var gruposTecnologias = []GrupoTecnologias{
 	{Nome: "Bancos de dados", Itens: []Tecnologia{
 		{
 			Nome:  "PostgreSQL",
-			Texto: `Índices de busca e paginação no <a href="#tarefas">Minhas Tarefas</a>. Views, functions, procedures e triggers no <a href="https://github.com/LuizaBordignon/baroness-banco2">Hotel Baroness</a>, feito em equipe. Também uso na <a href="#devconnection">DevConnection</a>.`,
+			Texto: `Índices que deixaram a busca do <a href="#tarefas">Minhas Tarefas</a> 19 vezes mais rápida. Views, functions, procedures e triggers no <a href="https://github.com/LuizaBordignon/baroness-banco2">Hotel Baroness</a>, feito em equipe. Também uso na <a href="#devconnection">DevConnection</a>.`,
 			Onde:  []string{"tarefas", "devconnection"},
 		},
 		{

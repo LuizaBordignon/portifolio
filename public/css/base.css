@@ -78,6 +78,10 @@ button[aria-disabled=true] { opacity: .5; cursor: default; }
 .cartao .botoes { padding: 4px 6px 0; }
 .tecnologias, .cartao .tecnologias { color: var(--azul-claro); font-weight: 600; font-size: 15px; }
 
+.numeros { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 6px; }
+.numeros li { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: #16367f; font-size: 14px; line-height: 1.25; }
+.numeros b { font: 700 18px/1.1 var(--titulo); white-space: nowrap; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }

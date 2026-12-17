@@ -55,6 +55,10 @@ h1.em-pontos span { color: transparent; }
 .sobre a { text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .sobre a:hover { color: var(--coral); }
 
+.destaques { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 22px 28px; margin-top: 12px; padding-top: 26px; border-top: 1px solid var(--borda); }
+.destaques li { font-size: 16px; line-height: 1.45; color: var(--texto-suave); }
+.destaques b { display: block; margin-bottom: 8px; font: 800 clamp(34px, 3.8vw, 50px)/1 var(--titulo); color: var(--texto); }
+
 @media (max-width: 820px) {
   h1 { font-size: clamp(42px, 12.6vw, 96px); }
   h1 .linha-nome { flex-direction: column; align-items: center; gap: 0; }

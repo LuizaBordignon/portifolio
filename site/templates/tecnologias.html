@@ -1,7 +1,7 @@
 {{define "tecnologias"}}
 <section class="faixa pontilhada stack" id="stack"><div class="miolo">
   <h2><i aria-hidden="true">&lt;</i> Tecnologias <i aria-hidden="true">/&gt;</i></h2>
-  <p class="guia">Marque um trabalho ou projeto e veja acender o que usei nele.</p>
+  <p class="guia">Selecione um trabalho ou projeto para destacar as tecnologias usadas nele.</p>
   <form action="/tecnologias" hx-get="/tecnologias" hx-trigger="change" hx-target="#grade" hx-sync="this:replace">
     <fieldset class="chips">
       <legend class="so-leitor">Trabalhos e projetos</legend>
@@ -12,7 +12,7 @@
     </fieldset>
   </form>
   <div id="grade">{{template "grade" .}}</div>
-  <p class="guia">Também já estudei Vue, C, MySQL e Firebase.</p>
+  <p class="guia">Também estudei Vue, C, MySQL e Firebase.</p>
 </div></section>
 {{end}}
 

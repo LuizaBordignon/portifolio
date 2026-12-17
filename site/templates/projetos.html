@@ -11,7 +11,7 @@
       <svg class="pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
       <svg class="toca" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
     </button>
-    <span>SystemOS e Contas com dados de exemplo.</span>
+    <span>Telas do SystemOS e do Contas com dados de exemplo.</span>
   </div>
 </div></section>
 {{end}}
@@ -43,6 +43,7 @@
       </div>
       <h3>{{.Nome}}</h3>
       <p>{{.Resumo}}</p>
+      {{template "numeros" .Numeros}}
       <p class="tecnologias">{{.Tecnologias}}</p>
       <div class="botoes">
         {{- if .Site}}<a class="botao destaque" href="{{.Site}}">{{.AbrirSite}}</a>{{end}}
@@ -51,6 +52,10 @@
     </li>
 {{- end}}
 {{end}}
+
+{{define "numeros"}}<ul class="numeros">
+        {{- range .}}<li><b>{{.Valor}}</b> {{.Nome}}</li>{{end -}}
+      </ul>{{end}}
 
 {{define "desenho-biblioteca"}}
 <div class="figura">

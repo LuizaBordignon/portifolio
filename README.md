@@ -28,7 +28,7 @@ cmd/servidor/         servidor para rodar no computador
 api/                  entrada do site na Vercel
 ```
 
-Para incluir um projeto, acrescente um item em `site/projetos.go` e a imagem em `public/img`.
+Para incluir um projeto, acrescente um item em `site/projetos.go` e a imagem em `public/img`. Em `Numeros` só entra o que dá para conferir no repositório ou medir. O ganho de 19x na busca vem do `npm run db:benchmark` do [climba-todo](https://github.com/LuizaBordignon/climba-todo), com 50 mil registros: 61 ms sem índice e 3 ms com ele.
 
 ## O que o HTMX faz
 

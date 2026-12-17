@@ -12,7 +12,7 @@ var temas = []Tema{
 }
 
 // Numero é um dado do projeto. Só entra o que dá para conferir no repositório
-// ou medir: rotas, testes, réplicas, tempo de resposta.
+// ou medir. A maioria dos projetos não precisa de nenhum.
 type Numero struct{ Valor, Nome string }
 
 // Projeto é um cartão do carrossel. Quem não tem Imagem usa um desenho ou
@@ -40,7 +40,6 @@ var projetos = []Projeto{
 	{
 		ID: "systemos", Nome: "SystemOS", Tema: "sistemas",
 		Resumo:      "Gestão de ordens de serviço para assistência técnica. A API recusa mudanças de etapa fora do fluxo e registra quem alterou cada ordem e quando.",
-		Numeros:     []Numero{{"9", "etapas no fluxo da ordem"}, {"25", "rotas de API"}},
 		Tecnologias: "TypeScript, Express, Prisma, PostgreSQL, React",
 		Imagem:      "systemos.webp", Alt: "Painel do SystemOS com totais por etapa e ordens recentes",
 		Codigo: "https://github.com/LuizaBordignon/SystemOS",
@@ -48,7 +47,6 @@ var projetos = []Projeto{
 	{
 		ID: "contas", Nome: "Contas a pagar e receber", Tema: "sistemas",
 		Resumo:      "Controle financeiro para pequenas empresas. Avisa por e-mail sobre contas perto do vencimento e gera o fechamento do período em uma fila, com arquivo CSV.",
-		Numeros:     []Numero{{"20", "rotas de API"}, {"6", "serviços no Docker"}},
 		Tecnologias: "Laravel, PostgreSQL, React, Docker Compose",
 		Imagem:      "contas.webp", Alt: "Tela de lançamentos com contas a pagar e a receber",
 		Codigo: "https://github.com/LuizaBordignon/devconnectionn",
@@ -56,7 +54,6 @@ var projetos = []Projeto{
 	{
 		ID: "artfox", Nome: "ArtFox", Tema: "sites",
 		Resumo:      "Site institucional de uma empresa de comunicação visual de Urussanga, com serviços, trabalhos realizados e pedido de orçamento.",
-		Numeros:     []Numero{{"5", "páginas no ar"}},
 		Tecnologias: "React, Vite, React Router, Tailwind CSS",
 		Imagem:      "artfox.webp", Alt: "Página inicial da ArtFox",
 		Codigo: "https://github.com/LuizaBordignon/artfox",
@@ -73,30 +70,26 @@ var projetos = []Projeto{
 	},
 	{
 		ID: "cidadeativa", Nome: "CidadeAtiva", Tema: "apis",
-		Resumo:      "API para registrar problemas da cidade e acompanhar o atendimento. Ao concluir uma ocorrência sem atendimento, ela recusa a ação e registra um aviso. Projeto em trio na faculdade.",
-		Numeros:     []Numero{{"17", "rotas de API"}, {"3", "pessoas no time"}},
-		Tecnologias: "Node, Express, TypeORM, PostgreSQL, Zod",
+		Resumo:      "API para registrar problemas da cidade e acompanhar o atendimento. Tente concluir uma ocorrência antes de atender: ela recusa e registra um aviso. Desenvolvida em grupo na faculdade, com Git para versionar e integrar o trabalho de cada um.",
+		Tecnologias: "Node, Express, TypeORM, PostgreSQL, Zod, Git",
 		Codigo:      "https://github.com/LuizaBordignon/CidadesInteligentes",
 	},
 	{
 		ID: "biblioteca", Nome: "BibliotecaApi", Tema: "apis",
 		Resumo:      "Empréstimo de livros por REST e gRPC, com a mesma regra de negócio nos dois: é preciso ter exemplar disponível e cada pessoa pode ficar com até três livros. Projeto em grupo.",
-		Numeros:     []Numero{{"9", "rotas REST"}, {"9", "métodos gRPC"}},
 		Tecnologias: "C#, .NET 10, gRPC, EF Core, Docker",
 		Codigo:      "https://github.com/LuizaBordignon/gRPC_BibliotecaApi",
 	},
 	{
 		ID: "kubernetes", Nome: "Tarefas no Kubernetes", Tema: "infra",
 		Resumo:      "CRUD criado para estudar Kubernetes. Uma rota encerra o processo de propósito, para demonstrar a recuperação automática do pod.",
-		Numeros:     []Numero{{"2", "réplicas do backend"}, {"2", "verificações de saúde"}},
 		Tecnologias: "Elysia, Bun, TypeScript, React, Docker, Kind",
 		Codigo:      "https://github.com/LuizaBordignon/Kubernetes",
 	},
 	{
 		ID: "edugram", Nome: "edugram", Tema: "infra",
-		Resumo:      "Rede social feita para uma formatura na família. As fotos e os vídeos ficam em um bucket privado.",
-		Numeros:     []Numero{{"3", "formatos: stories, feed e reels"}},
-		Tecnologias: "React, Express, Cloudflare R2, Docker",
+		Resumo:      "Rede social feita para uma formatura na família, com stories, feed e reels. As mídias ficam em um bucket privado, e o Cloudflare Tunnel publica o site sem expor portas do servidor.",
+		Tecnologias: "React, Express, Cloudflare R2, Cloudflare Tunnel, Docker",
 		Codigo:      "https://github.com/LuizaBordignon/formatura-eduarda",
 	},
 }

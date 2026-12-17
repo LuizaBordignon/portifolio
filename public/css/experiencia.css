@@ -13,10 +13,6 @@
 .areas h4 { margin-bottom: 8px; font-size: 17px; }
 .areas p { font-size: 16px; color: #cddcff; }
 
-.numero { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin: 18px 0 12px; }
-.numero b { font: 800 clamp(54px, 9.4vw, 124px)/1 var(--titulo); letter-spacing: -.03em; }
-.numero p { flex: 1 1 260px; max-width: 34ch; font-size: 19px; }
-
 .ferramentas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .ferramentas .cartao { background: #0b256d; border-color: var(--borda-forte); }
 .ferramentas .botoes { margin-top: auto; padding: 6px 6px 0; }

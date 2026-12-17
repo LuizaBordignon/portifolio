@@ -3,6 +3,7 @@
 import { criaFundo } from './fundo-codigo.js';
 
 const CORAL = '#ff6250';
+const AZUL = '#3d8bff';
 const RAIO_CURSOR = 95;
 const FORA = -999;
 
@@ -15,6 +16,7 @@ export async function iniciaNome(topo, semMovimento) {
   let largura = 0, altura = 0, densidade = 1;
   let pontos = [], raio = 2;
   let rodando = false, quadro = 0;
+  const falha = { proxima: performance.now() + 2600, fim: 0, troca: 0, faixas: [] };
 
   // sem a fonte certa os pontos sairiam com outra letra, mas não dá para esperar para sempre
   const fonte = Promise.race([
@@ -89,16 +91,48 @@ export async function iniciaNome(topo, semMovimento) {
     }
   }
 
+  // De tempos em tempos o nome falha por um instante, como sinal ruim: algumas
+  // faixas horizontais saem do lugar e mudam a cada 90 ms.
+  function atualizaFalha() {
+    const agora = performance.now();
+    if (semMovimento || !pontos.length) return false;
+    if (agora > falha.proxima) {
+      falha.fim = agora + 280 + Math.random() * 220;
+      falha.proxima = falha.fim + 2200 + Math.random() * 2600;
+      falha.troca = 0;
+    }
+    if (agora > falha.fim) return false;
+    if (agora > falha.troca) {
+      const topoNome = pontos[0].alvoY, alturaNome = pontos[pontos.length - 1].alvoY - topoNome;
+      falha.faixas = Array.from({ length: 4 }, () => {
+        const de = topoNome + Math.random() * alturaNome;
+        return { de, ate: de + alturaNome * (0.05 + Math.random() * 0.12), dx: (Math.random() - 0.5) * largura * 0.05 };
+      });
+      falha.troca = agora + 90;
+    }
+    return true;
+  }
+  const desvio = y => falha.faixas.find(f => y >= f.de && y <= f.ate)?.dx ?? 0;
+
   function desenha() {
     fundo.desenha(ctx, cursor.x === FORA ? null : cursor);
     movePontos();
+    const falhando = atualizaFalha();
+    if (falhando) {
+      // as cores se separam: uma cópia para cada lado, atrás do nome
+      for (const [cor, lado] of [[AZUL, -1], [CORAL, 1]]) {
+        ctx.fillStyle = cor;
+        for (const p of pontos) ctx.fillRect(p.x - raio + lado * (4 + Math.abs(desvio(p.y)) * 0.4), p.y - raio, raio * 2, raio * 2);
+      }
+    }
     for (const coral of [false, true]) {
       ctx.fillStyle = coral ? CORAL : '#f5f9ff';
       ctx.beginPath();
       for (const p of pontos) {
         if (p.coral !== coral) continue;
-        ctx.moveTo(p.x + raio, p.y);
-        ctx.arc(p.x, p.y, raio, 0, 7);
+        const x = falhando ? p.x + desvio(p.y) : p.x;
+        ctx.moveTo(x + raio, p.y);
+        ctx.arc(x, p.y, raio, 0, 7);
       }
       ctx.fill();
     }

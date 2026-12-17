@@ -15,7 +15,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; background: var(--fundo); }
+html { scroll-behavior: smooth; scroll-padding-top: 63px; background: var(--fundo); }
 body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.55 var(--corpo); overflow-x: clip; }
 h1, h2, h3, h4, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }

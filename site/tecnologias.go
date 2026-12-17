@@ -131,8 +131,8 @@ var gruposTecnologias = []GrupoTecnologias{
 		},
 		{
 			Nome:  "Segurança",
-			Texto: `ClamAV, sandbox de execução e CSP em plataformas de jogos da <a href="#devconnection">DevConnection</a>.`,
-			Onde:  []string{"devconnection"},
+			Texto: `RLS, ClamAV, sandbox de execução e CSP em sistemas da <a href="#devconnection">DevConnection</a>. Cloudflare Tunnel no <a href="#edugram">edugram</a>.`,
+			Onde:  []string{"devconnection", "edugram"},
 		},
 		{
 			Nome:  "Playwright",

@@ -9,7 +9,7 @@ var areas = []Area{
 	{"Tempo real", "Conexão P2P para a comunicação entre jogadores."},
 	{"IA com RAG", "Recomendação de produtos, integração e orquestração de LLMs."},
 	{"Pagamentos", "Gateways, webhooks do Asaas e da Stripe, assinaturas e cobrança."},
-	{"Segurança", "Proteção de plataformas de distribuição de jogos com ClamAV, sandbox de execução e CSP."},
+	{"Segurança", "Liderança da frente de segurança do HarmonikaOS, com revisão de RLS. ClamAV, sandbox e CSP em plataformas de jogos."},
 	{"Infra e deploy", "VPS, Dokploy, Cloudflare R2, buckets privados e rotinas de backup."},
 	{"Testes e performance", "Playwright, mutation testing e otimização de aplicações e infraestrutura."},
 }

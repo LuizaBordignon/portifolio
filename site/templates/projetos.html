@@ -43,7 +43,9 @@
       </div>
       <h3>{{.Nome}}</h3>
       <p>{{.Resumo}}</p>
-      {{template "numeros" .Numeros}}
+      {{- with .Numeros}}
+      {{template "numeros" .}}
+      {{- end}}
       <p class="tecnologias">{{.Tecnologias}}</p>
       <div class="botoes">
         {{- if .Site}}<a class="botao destaque" href="{{.Site}}">{{.AbrirSite}}</a>{{end}}

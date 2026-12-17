@@ -1,0 +1,11 @@
+.contato { background: var(--coral); color: var(--sobre-coral); }
+.contato :focus-visible { outline-color: var(--sobre-coral); }
+.contato .miolo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+.contato h2 i { color: var(--sobre-coral); opacity: .5; }
+.contato .email { display: block; margin-top: 16px; font: 700 clamp(16px, 2.3vw, 27px)/1.2 var(--titulo); overflow-wrap: anywhere; text-underline-offset: .16em; text-decoration-thickness: 2px; }
+.contato button, .contato .botao { background: #fff; color: var(--sobre-coral); border-color: #fff; }
+.contato button:hover, .contato .botao:hover { background: var(--sobre-coral); color: #fff; border-color: var(--sobre-coral); }
+
+footer { padding: 26px max(5vw, 18px); color: var(--texto-suave); font-size: 15px; }
+footer .miolo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+footer a { display: inline-block; padding: 10px 0; }

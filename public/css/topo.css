@@ -1,0 +1,69 @@
+.topo {
+  position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 85% 100%, #0d4148, transparent 70%),
+    radial-gradient(70% 60% at 10% 0, #3a1c20, transparent 70%),
+    var(--fundo);
+}
+.topo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.topo nav {
+  position: absolute; z-index: 3; top: 0; left: 0; right: 0;
+  display: flex; justify-content: center; padding: 14px 12px 30px;
+  background: linear-gradient(#04161af2 60%, #04161a00);
+}
+.topo nav a {
+  display: flex; align-items: center; min-height: 44px; padding: 0 14px;
+  border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px;
+}
+.topo nav a::before, .topo nav a::after { color: var(--coral); opacity: 0; transition: opacity .2s; white-space: pre; }
+.topo nav a:not(.destaque)::before { content: "< "; }
+.topo nav a:not(.destaque)::after { content: " />"; }
+.topo nav a:hover::before, .topo nav a:hover::after { opacity: 1; }
+.topo nav .destaque { margin-left: 10px; background: var(--coral); color: var(--sobre-coral); }
+.topo nav .destaque:hover { background: #ff8274; }
+
+.nome {
+  position: absolute; z-index: 1; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; pointer-events: none;
+}
+h1 { font-size: clamp(45px, 8.1vw, 124px); font-weight: 800; line-height: 1; }
+h1 span { display: inline-block; line-height: 1; white-space: nowrap; }
+h1 .linha-nome { display: flex; justify-content: center; gap: .32em; }
+h1 .dev { color: var(--coral); }
+/* quando o canvas já desenhou o nome em pontos, o texto fica só para leitores de tela */
+h1.em-pontos span { color: transparent; }
+.nome p { margin-top: 22px; padding: 0 18px; color: var(--texto-suave); font-size: clamp(16px, 1.5vw, 19px); }
+
+.atalhos {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  margin-top: 30px; padding: 0 16px; pointer-events: auto;
+}
+.atalhos a {
+  display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px;
+  border: 1.5px solid var(--ciano); border-radius: 10px; background: #04161af2;
+  text-decoration: none; font-weight: 600; font-size: 16px; transition: background .2s, color .2s;
+}
+.atalhos a:hover { background: var(--ciano); color: var(--fundo); }
+
+/* sobre */
+.sobre { background: var(--fundo-cartao); }
+.sobre .miolo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 26px clamp(28px, 5vw, 72px); }
+.sobre .miolo > div { display: grid; gap: 18px; }
+.sobre .abre { max-width: none; font: 600 clamp(22px, 2.7vw, 34px)/1.28 var(--titulo); text-wrap: balance; }
+.sobre a { text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.sobre a:hover { color: var(--coral); }
+
+@media (max-width: 820px) {
+  h1 { font-size: clamp(42px, 12.6vw, 96px); }
+  h1 .linha-nome { flex-direction: column; align-items: center; gap: 0; }
+  .sobre .miolo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .topo nav a { padding: 0 7px; font-size: 14px; }
+  .topo nav a:not(.destaque)::before, .topo nav a:not(.destaque)::after { display: none; }
+  .topo nav .destaque { margin-left: 4px; padding: 0 12px; }
+  .atalhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atalhos a { padding: 6px 8px; font-size: 15px; line-height: 1.2; }
+}

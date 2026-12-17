@@ -1,0 +1,48 @@
+{{/* CidadeAtiva: cada clique manda o estado, e a regra roda no servidor */}}
+{{define "ocorrencia"}}
+<form class="figura" hx-post="/simulacoes/ocorrencia" hx-target="find .etapas" hx-swap="outerHTML" hx-sync="this:drop">
+  {{template "etapas" .}}
+  <div class="botoes">
+    <button name="acao" value="atender">Atender</button>
+    <button name="acao" value="concluir">Concluir</button>
+    <button name="acao" value="nova">Nova</button>
+  </div>
+  <div id="log" aria-live="polite"><div><b>INFO</b> ocorrência 1 criada: ABERTA</div></div>
+</form>
+{{end}}
+
+{{define "etapas"}}
+<div class="etapas">
+  <input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="estado" value="{{.Estado}}">
+  {{- range $i, $e := .Etapas}}
+  <div class="no{{if .Atual}} forte{{end}}" id="etapa-{{$i}}">{{.Nome}}</div>
+  {{- end}}
+</div>
+{{end}}
+
+{{define "ocorrencia-resposta"}}{{template "etapas" .}}
+<div hx-swap-oob="beforeend:#log"><div{{if .Log.Aviso}} class="aviso"{{end}}><b>{{if .Log.Aviso}}WARN{{else}}INFO{{end}}</b> {{.Log.Texto}}</div></div>
+{{end}}
+
+{{/* Kubernetes: o pod caído traz um pedido marcado para 2,2 s, que o levanta */}}
+{{define "cluster"}}
+<form class="figura" hx-post="/simulacoes/pods/derrubar" hx-target="find .cluster" hx-swap="outerHTML" hx-sync="this:drop">
+  <div class="no forte">Service do backend<small>divide o tráfego entre os pods</small></div>
+  {{template "pods" .}}
+  <p class="legenda" id="pods-aviso" aria-live="polite">Simulação. Clique e veja ele voltar.</p>
+</form>
+{{end}}
+
+{{define "pods"}}
+<div class="cluster"{{if .Caiu}} hx-post="/simulacoes/pods/voltar" hx-trigger="load delay:2200ms" hx-target="this"{{end}}>
+  <input type="hidden" name="a" value="{{.A}}"><input type="hidden" name="b" value="{{.B}}"><input type="hidden" name="vez" value="{{.Vez}}">
+  <div class="par">
+    {{- range .Pods}}
+    <div class="no pod{{if .Fora}} fora{{end}}" id="pod-{{.Nome}}">Pod {{.Nome}}<small>{{.Situacao}}</small></div>
+    {{- end}}
+  </div>
+  <div class="botoes"><button id="derrubar"{{if .Caiu}} type="button" aria-disabled="true"{{end}}>Derrubar um pod</button></div>
+</div>
+{{end}}
+
+{{define "pods-resposta"}}{{template "pods" .}}<div hx-swap-oob="innerHTML:#pods-aviso">{{.Aviso}}</div>{{end}}

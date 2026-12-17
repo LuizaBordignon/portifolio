@@ -1,0 +1,64 @@
+class SendEntryReminderJob implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $tries = 3;
+
+    public function __construct(
+        public int $entryId,
+        public string $reason,
+    ) {}
+
+    public function handle(): void
+    {
+        $entry = Entry::find($this->entryId);
+
+        if (!$entry) {
+            return;
+        }
+
+        $coluna = $this->reason === 'overdue' ? 'overdue_notified_at' : 'due_soon_notified_at';
+
+        if ($entry->$coluna !== null) {
+            return;
+        }
+
+        Mail::to($entry->user->email)->send(new EntryReminderMail($entry, $this->reason));
+
+        $entry->update([$coluna => now()]);
+    }
+}
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tarefas-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tarefas-backend
+  template:
+    metadata:
+      labels:
+        app: tarefas-backend
+    spec:
+      containers:
+        - name: backend
+          image: tarefas-backend:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+

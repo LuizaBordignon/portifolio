@@ -1,0 +1,84 @@
+:root {
+  color-scheme: dark;
+  --fundo: #04161a;
+  --fundo-cartao: #061c21;
+  --petroleo: #0d4148;
+  --borda: #23505a;
+  --borda-forte: #3b7780;
+  --texto: #e9fbfa;
+  --texto-suave: #a5c6c8;
+  --ciano: #6fe0e0;
+  --coral: #ff6250;
+  --sobre-coral: #1b0604;
+  --titulo: Unbounded, system-ui, sans-serif;
+  --corpo: Figtree, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; background: var(--fundo); }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.55 var(--corpo); overflow-x: clip; }
+h1, h2, h3, h4, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3, h4 { font-family: var(--titulo); line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 700; }
+h2 i { font-style: normal; font-weight: 500; color: var(--coral); }
+h2 i + i { color: var(--ciano); }
+h3 { font-size: clamp(23px, 2.7vw, 32px); font-weight: 700; }
+h4 { line-height: 1.15; }
+p { max-width: 62ch; text-wrap: pretty; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--ciano); outline-offset: 3px; }
+
+.faixa { padding: clamp(56px, 8vw, 112px) max(5vw, 18px); }
+.miolo { max-width: 1240px; margin: auto; }
+.pontilhada { background: radial-gradient(#12343a 1.2px, transparent 1.3px) 0 0 / 28px 28px var(--fundo); }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+button, .botao {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px;
+  border: 1px solid var(--borda-forte); border-radius: 10px; background: none; color: inherit;
+  font: 600 16px/1.2 var(--corpo); text-decoration: none; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+button:hover, .botao:hover { background: var(--petroleo); color: var(--texto); border-color: var(--ciano); }
+button[aria-disabled=true] { opacity: .5; cursor: default; }
+.botao.destaque { background: var(--coral); border-color: var(--coral); color: var(--sobre-coral); }
+.botao.destaque:hover { background: #ff8274; }
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* botões de marcar: links nos temas, caixas de seleção nas tecnologias */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 30px; padding: 0; border: 0; }
+.chip {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px;
+  border: 1px solid #2a5a62; border-radius: 99px; background: var(--fundo);
+  font-weight: 500; font-size: 16px; line-height: 1.2; text-decoration: none; cursor: pointer;
+  transition: background .2s;
+}
+.chip:hover { background: var(--petroleo); border-color: var(--ciano); }
+.chip input, a.chip::before {
+  appearance: none; content: ""; flex: none; width: 16px; height: 16px; margin: 0;
+  border: 1.5px solid #7fa3a6; border-radius: 5px;
+}
+.chip[aria-current], .chip:has(:checked) { background: var(--petroleo); border-color: var(--ciano); font-weight: 600; }
+.chip input:checked, a.chip[aria-current]::before {
+  border-color: var(--coral);
+  background: var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231b0604' stroke-width='2.6'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E");
+}
+.chip:has(:focus-visible) { outline: 3px solid var(--ciano); outline-offset: 3px; }
+.chip input:focus-visible { outline: 0; }
+
+.cartao {
+  display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 20px;
+  border: 1px solid var(--borda); border-radius: 18px; background: var(--fundo-cartao);
+  transition: background .25s, border-color .25s;
+}
+.cartao h3, .cartao h4 { font-size: 21px; padding: 6px 6px 0; }
+.cartao p { font-size: 16px; padding: 0 6px; }
+.cartao .botoes { padding: 4px 6px 0; }
+.tecnologias, .cartao .tecnologias { color: var(--ciano); font-weight: 600; font-size: 15px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

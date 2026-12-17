@@ -1,0 +1,17 @@
+.guia { color: var(--texto-suave); }
+.stack h2 + .guia { margin-top: 16px; }
+.stack .miolo > .guia:last-child { margin-top: 34px; }
+
+.grupo { margin-top: 38px; }
+.grupo h3 { margin-bottom: 16px; font-size: 21px; }
+.grupo dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; }
+.grupo dl > div { padding: 18px 18px 20px; border: 1px solid var(--borda); border-radius: 16px; background: var(--fundo-cartao); transition: background .25s, border-color .25s; }
+.grupo dt { display: flex; align-items: center; gap: 11px; margin-bottom: 9px; font: 700 17px/1.25 var(--titulo); }
+.grupo dt::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--borda-forte); }
+.grupo dd { font-size: 16px; line-height: 1.5; color: var(--texto-suave); }
+.grupo dd a { text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.grupo dd a:hover { color: var(--coral); }
+
+.grupo dl > .aceso { background: var(--petroleo); border-color: var(--ciano); }
+.grupo .aceso dt::before { background: var(--coral); box-shadow: 0 0 0 5px #ff625040; }
+.grupo .aceso dd { color: var(--texto); }

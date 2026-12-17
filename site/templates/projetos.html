@@ -1,0 +1,71 @@
+{{define "projetos"}}
+<section class="faixa pontilhada" id="projetos"><div class="miolo">
+  <h2><i aria-hidden="true">&lt;</i> Portfólio <i aria-hidden="true">/&gt;</i></h2>
+  <div class="chips" id="temas" role="group" aria-label="Temas" hx-target="#trilho">{{template "temas" .}}</div>
+  <ul id="trilho" tabindex="0" aria-label="Projetos">{{template "cartoes" .}}</ul>
+  <div class="controles">
+    <button type="button" id="anterior" aria-label="Projetos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="pontos" aria-hidden="true"></div>
+    <button type="button" id="proximo" aria-label="Próximos projetos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button type="button" id="girar" aria-label="Pausar o carrossel">
+      <svg class="pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+      <svg class="toca" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+    </button>
+    <span>SystemOS e Contas com dados de exemplo.</span>
+  </div>
+</div></section>
+{{end}}
+
+{{/* resposta de GET /projetos: os cartões e, por fora, o tema marcado */}}
+{{define "vitrine"}}{{template "cartoes" .}}<div hx-swap-oob="innerHTML:#temas">{{template "temas" .}}</div>{{end}}
+
+{{define "temas"}}
+{{- range .Temas}}
+{{- if eq .ID $.Tema}}
+    <a class="chip" id="tema-{{.ID}}" aria-current="true" href="/#projetos" hx-get="/projetos">{{.Nome}}</a>
+{{- else}}
+    <a class="chip" id="tema-{{.ID}}" href="/?tema={{.ID}}#projetos" hx-get="/projetos?tema={{.ID}}">{{.Nome}}</a>
+{{- end}}
+{{- end}}
+{{end}}
+
+{{define "cartoes"}}
+{{- range .Projetos}}
+    <li class="cartao{{if eq .Tema $.Tema}} aceso{{end}}" id="{{.ID}}">
+      <div class="midia">
+        {{if .Imagem}}<img src="/img/{{.Imagem}}" alt="{{.Alt}}" width="1200" height="750">
+        {{- else if eq .ID "cidadeativa"}}{{template "ocorrencia" ocorrenciaInicial}}
+        {{- else if eq .ID "kubernetes"}}{{template "cluster" clusterInicial}}
+        {{- else if eq .ID "biblioteca"}}{{template "desenho-biblioteca"}}
+        {{- else if eq .ID "edugram"}}{{template "desenho-edugram"}}
+        {{- end}}
+        <span class="etiqueta">{{.NomeTema}}</span>
+      </div>
+      <h3>{{.Nome}}</h3>
+      <p>{{.Resumo}}</p>
+      <p class="tecnologias">{{.Tecnologias}}</p>
+      <div class="botoes">
+        {{- if .Site}}<a class="botao destaque" href="{{.Site}}">{{.AbrirSite}}</a>{{end}}
+        <a class="botao" href="{{.Codigo}}">Ver código</a>
+      </div>
+    </li>
+{{- end}}
+{{end}}
+
+{{define "desenho-biblioteca"}}
+<div class="figura">
+  <div class="par"><div class="no">REST<small>porta 8080</small></div><div class="no">gRPC<small>porta 8081</small></div></div>
+  <div class="juncao"></div>
+  <div class="no forte">Domínio<small>a regra de empréstimo mora só aqui</small></div>
+  <div class="fio"></div>
+  <div class="no">Repositórios e PostgreSQL</div>
+</div>
+{{end}}
+
+{{define "desenho-edugram"}}
+<div class="figura palco"><div class="celular" role="img" aria-label="Ilustração de um celular com stories e uma foto de capelo de formatura">
+  <b>edugram</b>
+  <div class="stories"><i></i><i></i><i></i><i></i></div>
+  <svg viewBox="0 0 240 230"><path fill="#ff6250" d="M0 0h240v230H0z"/><circle cx="178" cy="62" r="34" fill="#f3c64e"/><path fill="#d9412f" d="M0 178q70-40 130-12t110-14v78H0z"/><path fill="#072329" d="M70 112v42q50 30 100 0v-42z"/><path fill="#04161a" d="M120 112v57q28 0 50-15v-42z"/><path fill="#0d4148" d="M120 62 28 102l92 40 92-40z"/><path fill="#155a63" d="M120 62 28 102l92 6z"/><path d="m120 102 72 14v44" fill="none" stroke="#f3c64e" stroke-width="4"/><path fill="#f3c64e" d="m186 158-6 28h24l-6-28z"/></svg>
+</div></div>
+{{end}}

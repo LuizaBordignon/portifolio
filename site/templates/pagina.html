@@ -1,0 +1,89 @@
+{{define "pagina"}}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Luiza Bordignon dev</title>
+  <meta name="description" content="Portfólio de Luiza Bordignon, dev full stack em Criciúma, SC.">
+  <meta name="theme-color" content="#04161a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="{{.Endereco}}/">
+  <meta property="og:title" content="Luiza Bordignon, dev full stack">
+  <meta property="og:description" content="Projetos, experiência e tecnologias com que já trabalhei.">
+  <meta property="og:image" content="{{.Endereco}}/previa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false,"scrollBehavior":"smooth"}'>
+  <link rel="icon" type="image/svg+xml" href="/icone.svg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/topo.css">
+  <link rel="stylesheet" href="/css/projetos.css">
+  <link rel="stylesheet" href="/css/experiencia.css">
+  <link rel="stylesheet" href="/css/tecnologias.css">
+  <link rel="stylesheet" href="/css/contato.css">
+  <script defer src="/js/vendor/htmx.min.js"></script>
+  <script type="module" src="/js/principal.js"></script>
+</head>
+<body>
+{{template "topo" .Vitrine}}
+<main>
+{{template "sobre"}}
+{{template "projetos" .Vitrine}}
+{{template "experiencia" .Areas}}
+{{template "tecnologias" .Stack}}
+</main>
+{{template "contato"}}
+</body>
+</html>
+{{end}}
+
+{{define "topo"}}
+<header class="topo" id="topo">
+  <canvas aria-hidden="true"></canvas>
+  <nav aria-label="Seções">
+    <a href="#projetos">Portfólio</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#stack">Tecnologias</a>
+    <a class="destaque" href="#contato">Contato</a>
+  </nav>
+  <div class="nome">
+    <h1 aria-label="Luiza Bordignon dev"><div class="linha-nome"><span>luiza</span><span>bordignon</span></div><span class="dev">dev</span></h1>
+    <p>Dev full stack na DevConnection. Criciúma, SC.</p>
+    <div class="atalhos" hx-target="#trilho" hx-swap="innerHTML show:#projetos:top">
+      {{- range .Temas}}
+      <a href="/?tema={{.ID}}#projetos" hx-get="/projetos?tema={{.ID}}">{{.Nome}}</a>
+      {{- end}}
+    </div>
+  </div>
+</header>
+{{end}}
+
+{{define "sobre"}}
+<section class="faixa sobre" id="sobre"><div class="miolo">
+  <h2><i aria-hidden="true">&lt;</i> Sobre <i aria-hidden="true">/&gt;</i></h2>
+  <div>
+    <p class="abre">Comecei no suporte e virei dev resolvendo os problemas que eu mesma tinha no trabalho.</p>
+    <p>Na <a href="#thomson-reuters">Thomson Reuters</a>, abrir um chamado para o segundo nível era manual e sempre faltava alguma coisa. Criei do zero uma extensão que lê o atendimento, usa IA e preenche a solicitação no padrão interno. Ela foi integrada ao PowerTools, plugin usado por mais de mil pessoas.</p>
+    <p>Hoje sou desenvolvedora full stack na <a href="#devconnection">DevConnection</a>, onde trabalho em produtos bem diferentes entre si, da modelagem do banco ao deploy. Também curso Engenharia de Software na UNISATC.</p>
+  </div>
+</div></section>
+{{end}}
+
+{{define "contato"}}
+<section class="faixa contato" id="contato"><div class="miolo">
+  <div>
+    <h2><i aria-hidden="true">&lt;</i> Vamos conversar <i aria-hidden="true">/&gt;</i></h2>
+    <a class="email" href="mailto:luizabordignonmoro@gmail.com">luizabordignonmoro@gmail.com</a>
+  </div>
+  <div class="botoes">
+    <button id="copiar" type="button">Copiar e-mail</button>
+    <a class="botao" href="https://www.linkedin.com/in/luizabordignon">LinkedIn</a>
+    <a class="botao" href="https://github.com/LuizaBordignon">GitHub</a>
+  </div>
+</div></section>
+<footer><div class="miolo"><span>Luiza Bordignon Moro, DevConnection e UNISATC</span><a href="#topo">Voltar ao topo</a></div></footer>
+{{end}}

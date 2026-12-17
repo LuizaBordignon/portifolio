@@ -1,0 +1,46 @@
+const TRANSICOES_PERMITIDAS: Record<StatusOS, StatusOS[]> = {
+  [StatusOS.AGUARDANDO_DIAGNOSTICO]: [StatusOS.EM_DIAGNOSTICO, StatusOS.CANCELADA],
+  [StatusOS.EM_DIAGNOSTICO]: [StatusOS.AGUARDANDO_APROVACAO, StatusOS.CANCELADA],
+  [StatusOS.AGUARDANDO_APROVACAO]: [StatusOS.APROVADA, StatusOS.CANCELADA],
+  [StatusOS.APROVADA]: [StatusOS.EM_MANUTENCAO, StatusOS.CANCELADA],
+  [StatusOS.EM_MANUTENCAO]: [StatusOS.AGUARDANDO_PECA, StatusOS.FINALIZADA, StatusOS.CANCELADA],
+  [StatusOS.AGUARDANDO_PECA]: [StatusOS.EM_MANUTENCAO, StatusOS.CANCELADA],
+  [StatusOS.FINALIZADA]: [StatusOS.ENTREGUE],
+  [StatusOS.ENTREGUE]: [],
+  [StatusOS.CANCELADA]: [],
+};
+
+// Estados em que o conteúdo da OS (diagnóstico, serviço, valores) já não
+// deveria mais ser alterado.
+const STATUS_BLOQUEADOS_PARA_EDICAO: StatusOS[] = [StatusOS.ENTREGUE, StatusOS.CANCELADA];
+
+function calcularValorTotal(valorPecas: Prisma.Decimal | number, valorMaoDeObra: Prisma.Decimal | number) {
+  return new Prisma.Decimal(valorPecas).plus(new Prisma.Decimal(valorMaoDeObra));
+}
+
+
+export async function listar({ busca, status, limite, deslocamento, coluna, direcao }) {
+  const condicoes = [];
+  const valores = [];
+
+  if (busca) {
+    valores.push(`%${escaparCurringas(busca)}%`);
+    // $${valores.length} monta "$1", "$2"... conforme os filtros aplicados.
+    condicoes.push(`(title ILIKE $${valores.length} OR description ILIKE $${valores.length})`);
+  }
+
+  if (status) {
+    valores.push(status);
+    condicoes.push(`status = $${valores.length}`);
+  }
+
+  const clausulaWhere = condicoes.length > 0 ? `WHERE ${condicoes.join(' AND ')}` : '';
+
+  valores.push(limite);
+  const placeholderLimite = `$${valores.length}`;
+
+  valores.push(deslocamento);
+  const placeholderOffset = `$${valores.length}`;
+
+  /**
+

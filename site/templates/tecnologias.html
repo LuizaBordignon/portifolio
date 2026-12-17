@@ -1,0 +1,30 @@
+{{define "tecnologias"}}
+<section class="faixa pontilhada stack" id="stack"><div class="miolo">
+  <h2><i aria-hidden="true">&lt;</i> Tecnologias <i aria-hidden="true">/&gt;</i></h2>
+  <p class="guia">Marque um trabalho ou projeto e veja acender o que usei nele.</p>
+  <form action="/tecnologias" hx-get="/tecnologias" hx-trigger="change" hx-target="#grade" hx-sync="this:replace">
+    <fieldset class="chips">
+      <legend class="so-leitor">Trabalhos e projetos</legend>
+      {{- range .Filtros}}
+      <label class="chip"><input type="checkbox" name="onde" value="{{.ID}}"{{if $.Marcado .ID}} checked{{end}} autocomplete="off">{{.Nome}}</label>
+      {{- end}}
+      <noscript><button>Acender</button></noscript>
+    </fieldset>
+  </form>
+  <div id="grade">{{template "grade" .}}</div>
+  <p class="guia">Também já estudei Vue, C, MySQL e Firebase.</p>
+</div></section>
+{{end}}
+
+{{define "grade"}}
+{{- range $g, $grupo := .Grupos}}
+  <section class="grupo">
+    <h3>{{.Nome}}</h3>
+    <dl>
+      {{- range $i, $t := .Itens}}
+      <div id="tec-{{$g}}-{{$i}}"{{if $.Acesa $t}} class="aceso"{{end}}><dt>{{.Nome}}</dt><dd>{{.Texto}}</dd></div>
+      {{- end}}
+    </dl>
+  </section>
+{{- end}}
+{{end}}

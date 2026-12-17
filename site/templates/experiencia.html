@@ -1,0 +1,55 @@
+{{define "experiencia"}}
+<section class="faixa experiencia" id="experiencia"><div class="miolo">
+  <h2><i aria-hidden="true">&lt;</i> Experiência <i aria-hidden="true">/&gt;</i></h2>
+  <div class="linha-do-tempo">
+    <article id="devconnection">
+      <p class="quando">Desde setembro de 2026</p>
+      <h3>Dev full stack na DevConnection</h3>
+      <p>Desenvolvo produtos bem diferentes entre si, como sistemas para farmácia, para médicos e para jogos. Participo das decisões de arquitetura e da implementação, do banco de dados ao deploy.</p>
+      <ul class="areas">
+        {{- range .}}
+        <li><h4>{{.Nome}}</h4><p>{{.Texto}}</p></li>
+        {{- end}}
+      </ul>
+      <p class="tecnologias">Go, TypeScript, React, Bun, PHP, Laravel, PostgreSQL, Redis, Docker, Kubernetes, Dokploy, Cloudflare R2, Stripe, Asaas, OpenAI, Claude Code, Playwright</p>
+    </article>
+
+    <article id="thomson-reuters">
+      <p class="quando">Maio de 2024 a setembro de 2026</p>
+      <h3>Analista de suporte na Thomson Reuters</h3>
+      <p>Atendia clientes no primeiro nível e criava ferramentas para resolver os problemas que eu e o time tínhamos no dia a dia.</p>
+      <div class="numero"><b>+1.000</b><p>usuários no PowerTools, projeto em equipe que o time da Domínio oficializou.</p></div>
+      <div class="ferramentas">
+        <div class="cartao" id="powertools">
+          <div class="telas">
+            <img src="/img/ss-checklist.webp" width="283" height="350" alt="Janela Verifique antes de abrir a SS, com nove verificações sugeridas pela IA" loading="lazy">
+            <img class="extra" src="/img/ss-gerando.webp" width="268" height="192" alt="Janela Gerando sugestão de SS, enviando para a IA" loading="lazy">
+          </div>
+          <h4>Extensão com IA no PowerTools</h4>
+          <p>Eu mesma abria esses chamados e sabia o trabalho que dava, então criei a extensão do zero. Ela lê o atendimento do primeiro nível, manda para a IA e preenche a solicitação de suporte (SS) para o segundo nível, no padrão interno, com verificações sugeridas, aviso de arquivo faltando e checklist de testes.</p>
+          <p>Antes faltavam itens e testes. Depois dela, a equipe passou a bater as metas com mais consistência. A extensão foi integrada ao PowerTools e passei a ajudar no desenvolvimento dele.</p>
+          <p class="tecnologias">JavaScript, extensão de navegador, IA</p>
+          <div class="botoes"><a class="botao" href="https://www.linkedin.com/posts/luizabordignon_nos-%C3%BAltimos-meses-desenvolvi-do-zero-uma-activity-7457613985463386112-v-0n">Ver post no LinkedIn</a></div>
+        </div>
+        <div class="cartao" id="bancos-ftp">
+          <div class="telas">
+            <img src="/img/st-link.webp" width="212" height="334" alt="Tela Envio de Backup do Support Tools, com o link gerado para o cliente" loading="lazy">
+            <img class="extra" src="/img/st-envio.webp" width="212" height="200" alt="Tela em que o cliente seleciona e envia o arquivo" loading="lazy">
+          </div>
+          <h4>Support Tools 2.0</h4>
+          <p>Fiz nas férias, para um problema do suporte da Domínio: enviar e baixar bancos de clientes por FTP exigia digitar caminhos e nomes de arquivos à mão, com risco de erro.</p>
+          <p>Na ferramenta, o suporte escolhe a pasta e gera um link. O cliente envia ou baixa o arquivo por ele. Também fiz o levantamento das necessidades e defini as regras.</p>
+          <p class="tecnologias">Python, Flask, SQLite, FTP, JavaScript</p>
+          <div class="botoes"><a class="botao" href="https://www.linkedin.com/posts/luizabordignon_ol%C3%A1-rede-durante-minhas-f%C3%A9rias-desenvolvi-activity-7427868529007333376-fvSI">Ver post no LinkedIn</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article id="unisatc">
+      <p class="quando">2025 a 2028</p>
+      <h3>Engenharia de Software na UNISATC</h3>
+      <p>Graduação em andamento. A CidadeAtiva e a BibliotecaApi são trabalhos de lá.</p>
+    </article>
+  </div>
+</div></section>
+{{end}}

@@ -48,8 +48,8 @@
       {{- end}}
       <p class="tecnologias">{{.Tecnologias}}</p>
       <div class="botoes">
-        {{- if .Site}}<a class="botao destaque" href="{{.Site}}">{{.AbrirSite}}</a>{{end}}
-        <a class="botao" href="{{.Codigo}}">Ver código</a>
+        {{- if .Site}}<a class="botao destaque" href="{{.Site}}" target="_blank" rel="noopener">{{.AbrirSite}}</a>{{end}}
+        <a class="botao" href="{{.Codigo}}" target="_blank" rel="noopener">Ver código</a>
       </div>
     </li>
 {{- end}}

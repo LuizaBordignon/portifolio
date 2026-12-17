@@ -77,7 +77,7 @@ var gruposTecnologias = []GrupoTecnologias{
 	{Nome: "Bancos de dados", Itens: []Tecnologia{
 		{
 			Nome:  "PostgreSQL",
-			Texto: `Índices que deixaram a busca do <a href="#tarefas">Minhas Tarefas</a> 19 vezes mais rápida. Views, functions, procedures e triggers no <a href="https://github.com/LuizaBordignon/baroness-banco2">Hotel Baroness</a>, feito em equipe. Também uso na <a href="#devconnection">DevConnection</a>.`,
+			Texto: `Índices que deixaram a busca do <a href="#tarefas">Minhas Tarefas</a> 19 vezes mais rápida. Views, functions, procedures e triggers no <a href="https://github.com/LuizaBordignon/baroness-banco2" target="_blank" rel="noopener">Hotel Baroness</a>, feito em equipe. Também uso na <a href="#devconnection">DevConnection</a>.`,
 			Onde:  []string{"tarefas", "devconnection"},
 		},
 		{

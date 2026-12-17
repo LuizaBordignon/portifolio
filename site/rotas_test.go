@@ -126,3 +126,14 @@ func TestPodCaiEVolta(t *testing.T) {
 		t.Errorf("status %d", codigo)
 	}
 }
+
+// Link para fora abre em outra aba; link da própria página, não.
+func TestLinkExternoAbreEmOutraAba(t *testing.T) {
+	_, corpo, _ := pede(t, "GET", "/", nil, false)
+	for _, a := range regexp.MustCompile(`<a [^>]+>`).FindAllString(corpo, -1) {
+		externo := strings.Contains(a, `href="http`)
+		if externo != strings.Contains(a, `target="_blank"`) {
+			t.Errorf("aba errada: %s", a)
+		}
+	}
+}

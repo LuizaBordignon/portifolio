@@ -1,0 +1,6 @@
+.git
+api
+vercel.json
+*.md
+*.jpg
+!public/previa.jpg

@@ -13,6 +13,12 @@ go test ./...
 
 Para usar outra porta: `PORT=3000 go run ./cmd/servidor`.
 
+Com Docker, do mesmo jeito que roda no Dokploy:
+
+```sh
+docker build -t portifolio . && docker run --rm -p 8080:8080 portifolio
+```
+
 ## Onde fica cada coisa
 
 ```
